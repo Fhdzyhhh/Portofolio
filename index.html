@@ -443,52 +443,146 @@
         <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white mt-4 font-heading">
           Keahlian &amp; Penguasaan Tools
         </h2>
+        <p class="text-slate-600 dark:text-slate-400 text-sm mt-2">
+          Kompetensi rekayasa perangkat lunak (Frontend &amp; Backend) serta penguasaan administrasi data operasional.
+        </p>
       </div>
 
-      <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-4">
+      <!-- Dua Kolom Utama: Frontend & Backend -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-10">
         
-        <!-- Ms Excel -->
-        <div class="glass-card p-4 rounded-2xl flex flex-col items-center justify-center text-center gap-2 hover:border-emerald-500 transition-all group">
-          <i class="fas fa-file-excel text-3xl text-emerald-600 group-hover:scale-110 transition-transform"></i>
-          <span class="font-bold text-xs text-slate-800 dark:text-slate-200">Microsoft Excel</span>
-          <span class="text-[10px] text-slate-500 font-mono">Data &amp; Laporan</span>
+        <!-- Frontend Development Card -->
+        <div class="glass-card rounded-3xl p-6 sm:p-8 border-t-4 border-t-indigo-500 hover:shadow-xl transition-all">
+          <div class="flex items-center gap-3.5 mb-5">
+            <div class="w-12 h-12 rounded-2xl bg-indigo-500/10 text-indigo-500 flex items-center justify-center text-2xl">
+              <i class="fas fa-desktop"></i>
+            </div>
+            <div>
+              <h3 class="text-xl font-bold text-slate-900 dark:text-white font-heading">Frontend Development</h3>
+              <p class="text-xs text-indigo-500 font-semibold">Desain Antarmuka &amp; Responsivitas</p>
+            </div>
+          </div>
+          <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed mb-6">
+            Membangun antarmuka web interaktif yang ramah pengguna, responsif di berbagai perangkat (Mobile &amp; Desktop), serta berorientasi pada kemudahan akses.
+          </p>
+          <div class="grid grid-cols-2 gap-3 text-xs">
+            <div class="p-3 bg-white dark:bg-slate-900/60 rounded-xl border border-slate-200 dark:border-slate-800 flex items-center gap-2.5">
+              <i class="fab fa-html5 text-orange-500 text-xl"></i>
+              <div>
+                <span class="font-bold text-slate-800 dark:text-slate-200 block">HTML5 Semantic</span>
+                <span class="text-[10px] text-slate-400">Struktur Halaman</span>
+              </div>
+            </div>
+            <div class="p-3 bg-white dark:bg-slate-900/60 rounded-xl border border-slate-200 dark:border-slate-800 flex items-center gap-2.5">
+              <i class="fab fa-css3-alt text-cyan-400 text-xl"></i>
+              <div>
+                <span class="font-bold text-slate-800 dark:text-slate-200 block">CSS3 &amp; Tailwind</span>
+                <span class="text-[10px] text-slate-400">Styling Modern</span>
+              </div>
+            </div>
+            <div class="p-3 bg-white dark:bg-slate-900/60 rounded-xl border border-slate-200 dark:border-slate-800 flex items-center gap-2.5">
+              <i class="fab fa-js text-yellow-400 text-xl"></i>
+              <div>
+                <span class="font-bold text-slate-800 dark:text-slate-200 block">JavaScript (ES6+)</span>
+                <span class="text-[10px] text-slate-400">Interaktivitas &amp; DOM</span>
+              </div>
+            </div>
+            <div class="p-3 bg-white dark:bg-slate-900/60 rounded-xl border border-slate-200 dark:border-slate-800 flex items-center gap-2.5">
+              <i class="fas fa-mobile-screen-button text-emerald-500 text-xl"></i>
+              <div>
+                <span class="font-bold text-slate-800 dark:text-slate-200 block">Mobile Web UI</span>
+                <span class="text-[10px] text-slate-400">Mobile First Layout</span>
+              </div>
+            </div>
+          </div>
         </div>
 
-        <!-- Ms Word -->
-        <div class="glass-card p-4 rounded-2xl flex flex-col items-center justify-center text-center gap-2 hover:border-blue-500 transition-all group">
-          <i class="fas fa-file-word text-3xl text-blue-600 group-hover:scale-110 transition-transform"></i>
-          <span class="font-bold text-xs text-slate-800 dark:text-slate-200">Microsoft Word</span>
-          <span class="text-[10px] text-slate-500 font-mono">Dokumentasi</span>
+        <!-- Backend Development Card -->
+        <div class="glass-card rounded-3xl p-6 sm:p-8 border-t-4 border-t-purple-500 hover:shadow-xl transition-all">
+          <div class="flex items-center gap-3.5 mb-5">
+            <div class="w-12 h-12 rounded-2xl bg-purple-500/10 text-purple-500 flex items-center justify-center text-2xl">
+              <i class="fas fa-server"></i>
+            </div>
+            <div>
+              <h3 class="text-xl font-bold text-slate-900 dark:text-white font-heading">Backend Development</h3>
+              <p class="text-xs text-purple-500 font-semibold">Logika Server &amp; Manajemen Data</p>
+            </div>
+          </div>
+          <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed mb-6">
+            Mengelola logika sistem aplikasi di sisi server, pertukaran data melalui REST API, serta manajemen basis data yang terstruktur dan aman.
+          </p>
+          <div class="grid grid-cols-2 gap-3 text-xs">
+            <div class="p-3 bg-white dark:bg-slate-900/60 rounded-xl border border-slate-200 dark:border-slate-800 flex items-center gap-2.5">
+              <i class="fab fa-python text-blue-500 text-xl"></i>
+              <div>
+                <span class="font-bold text-slate-800 dark:text-slate-200 block">Python / PHP</span>
+                <span class="text-[10px] text-slate-400">Server Logic &amp; Script</span>
+              </div>
+            </div>
+            <div class="p-3 bg-white dark:bg-slate-900/60 rounded-xl border border-slate-200 dark:border-slate-800 flex items-center gap-2.5">
+              <i class="fas fa-database text-emerald-500 text-xl"></i>
+              <div>
+                <span class="font-bold text-slate-800 dark:text-slate-200 block">SQL &amp; Database</span>
+                <span class="text-[10px] text-slate-400">Manajemen Relasi Data</span>
+              </div>
+            </div>
+            <div class="p-3 bg-white dark:bg-slate-900/60 rounded-xl border border-slate-200 dark:border-slate-800 flex items-center gap-2.5">
+              <i class="fas fa-network-wired text-cyan-500 text-xl"></i>
+              <div>
+                <span class="font-bold text-slate-800 dark:text-slate-200 block">RESTful API</span>
+                <span class="text-[10px] text-slate-400">Integrasi Alur Data</span>
+              </div>
+            </div>
+            <div class="p-3 bg-white dark:bg-slate-900/60 rounded-xl border border-slate-200 dark:border-slate-800 flex items-center gap-2.5">
+              <i class="fas fa-vial-circle-check text-rose-500 text-xl"></i>
+              <div>
+                <span class="font-bold text-slate-800 dark:text-slate-200 block">Testing &amp; QA</span>
+                <span class="text-[10px] text-slate-400">Pengujian Sistem</span>
+              </div>
+            </div>
+          </div>
         </div>
 
-        <!-- Ms PowerPoint -->
-        <div class="glass-card p-4 rounded-2xl flex flex-col items-center justify-center text-center gap-2 hover:border-orange-500 transition-all group">
-          <i class="fas fa-file-powerpoint text-3xl text-orange-500 group-hover:scale-110 transition-transform"></i>
-          <span class="font-bold text-xs text-slate-800 dark:text-slate-200">PowerPoint</span>
-          <span class="text-[10px] text-slate-500 font-mono">Presentasi</span>
-        </div>
+      </div>
 
-        <!-- Mobile Web Development -->
-        <div class="glass-card p-4 rounded-2xl flex flex-col items-center justify-center text-center gap-2 hover:border-indigo-500 transition-all group">
-          <i class="fas fa-mobile-screen-button text-3xl text-indigo-500 group-hover:scale-110 transition-transform"></i>
-          <span class="font-bold text-xs text-slate-800 dark:text-slate-200">Mobile Web App</span>
-          <span class="text-[10px] text-slate-500 font-mono">Internal Suite</span>
-        </div>
+      <!-- Kategori Tambahan: Microsoft Office & Operasional -->
+      <div class="border-t border-slate-200 dark:border-slate-800 pt-8">
+        <h4 class="text-xs font-mono font-bold uppercase tracking-wider text-slate-400 mb-4 text-center">Administrasi Perkantoran &amp; Standar Operasional</h4>
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
+          
+          <div class="glass-card p-4 rounded-2xl flex items-center gap-3">
+            <i class="fas fa-file-excel text-2xl text-emerald-600"></i>
+            <div>
+              <span class="font-bold text-xs text-slate-800 dark:text-slate-200 block">Microsoft Excel</span>
+              <span class="text-[10px] text-slate-400">Data &amp; Rumus Laporan</span>
+            </div>
+          </div>
 
-        <!-- Data Management -->
-        <div class="glass-card p-4 rounded-2xl flex flex-col items-center justify-center text-center gap-2 hover:border-cyan-500 transition-all group">
-          <i class="fas fa-database text-3xl text-cyan-500 group-hover:scale-110 transition-transform"></i>
-          <span class="font-bold text-xs text-slate-800 dark:text-slate-200">Input &amp; Kelola Data</span>
-          <span class="text-[10px] text-slate-500 font-mono">Sistem Aplikasi</span>
-        </div>
+          <div class="glass-card p-4 rounded-2xl flex items-center gap-3">
+            <i class="fas fa-file-word text-2xl text-blue-600"></i>
+            <div>
+              <span class="font-bold text-xs text-slate-800 dark:text-slate-200 block">Microsoft Word</span>
+              <span class="text-[10px] text-slate-400">Dokumentasi Teknis</span>
+            </div>
+          </div>
 
-        <!-- SOP & Tim IT -->
-        <div class="glass-card p-4 rounded-2xl flex flex-col items-center justify-center text-center gap-2 hover:border-rose-500 transition-all group">
-          <i class="fas fa-clipboard-check text-3xl text-rose-500 group-hover:scale-110 transition-transform"></i>
-          <span class="font-bold text-xs text-slate-800 dark:text-slate-200">Kepatuhan SOP</span>
-          <span class="text-[10px] text-slate-500 font-mono">Standar Operasional</span>
-        </div>
+          <div class="glass-card p-4 rounded-2xl flex items-center gap-3">
+            <i class="fas fa-file-powerpoint text-2xl text-orange-500"></i>
+            <div>
+              <span class="font-bold text-xs text-slate-800 dark:text-slate-200 block">PowerPoint</span>
+              <span class="text-[10px] text-slate-400">Presentasi Kerja</span>
+            </div>
+          </div>
 
+          <div class="glass-card p-4 rounded-2xl flex items-center gap-3">
+            <i class="fas fa-clipboard-check text-2xl text-rose-500"></i>
+            <div>
+              <span class="font-bold text-xs text-slate-800 dark:text-slate-200 block">Kepatuhan SOP</span>
+              <span class="text-[10px] text-slate-400">Disiplin Kerja Shift</span>
+            </div>
+          </div>
+
+        </div>
       </div>
 
     </div>
