@@ -825,12 +825,25 @@
         <span class="text-xs font-mono text-slate-500 dark:text-slate-400 hidden sm:inline-block">
           Lisensi &amp; Pelatihan Terverifikasi
         </span>
-        <button id="btnOpenAddModal" class="px-4 py-2.5 bg-gradient-to-r from-cyan-600 to-indigo-600 hover:from-cyan-500 hover:to-indigo-500 text-white rounded-xl text-xs font-bold shadow-lg shadow-cyan-500/20 transition-all flex items-center gap-2 active:scale-95">
-          <i class="fas fa-plus"></i>
-          <span>Tambah Sertifikat Baru</span>
-        </button>
-        <button id="btnResetCertificates" title="Reset ke data bawaan" class="p-2.5 rounded-xl border border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-500 dark:text-slate-400 text-xs transition">
-          <i class="fas fa-rotate-left"></i>
+        
+        <!-- Admin Controls (Hanya tampil saat Pemilik login) -->
+        <div id="adminControlsGroup" class="hidden items-center gap-2">
+          <button id="btnOpenAddModal" class="px-4 py-2.5 bg-gradient-to-r from-cyan-600 to-indigo-600 hover:from-cyan-500 hover:to-indigo-500 text-white rounded-xl text-xs font-bold shadow-lg shadow-cyan-500/20 transition-all flex items-center gap-2 active:scale-95">
+            <i class="fas fa-plus"></i>
+            <span>Tambah Sertifikat</span>
+          </button>
+          <button id="btnResetCertificates" title="Reset ke data bawaan" class="p-2.5 rounded-xl border border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-500 dark:text-slate-400 text-xs transition">
+            <i class="fas fa-rotate-left"></i>
+          </button>
+          <button id="btnLockAdmin" title="Keluar dari Mode Pemilik" class="px-3 py-2.5 rounded-xl border border-emerald-500/40 bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-600 dark:text-emerald-400 text-xs font-semibold flex items-center gap-1.5 transition">
+            <i class="fas fa-unlock"></i>
+            <span class="hidden md:inline">Mode Pemilik</span>
+          </button>
+        </div>
+
+        <!-- Tombol Kunci / Akses Pemilik untuk login -->
+        <button id="btnTriggerAuthModal" title="Akses Khusus Pemilik" class="p-2.5 rounded-xl border border-slate-300/80 dark:border-slate-700/80 hover:border-cyan-500 text-slate-400 hover:text-cyan-500 text-xs transition">
+          <i class="fas fa-lock"></i>
         </button>
       </div>
     </div>
@@ -979,6 +992,34 @@
       </div>
     </div>
   </footer>
+
+  <!-- ==================== MODAL VERIFIKASI PEMILIK (ADMIN AUTH) ==================== -->
+  <div id="adminAuthModal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4 bg-slate-950/80 backdrop-blur-sm transition-all duration-300">
+    <div class="relative w-full max-w-sm bg-white dark:bg-slate-900 rounded-3xl p-6 sm:p-8 shadow-2xl border border-slate-200 dark:border-slate-800 text-center">
+      <button id="btnCloseAuthModal" class="absolute top-4 right-4 text-slate-400 hover:text-slate-600 dark:hover:text-white p-2 rounded-xl transition">
+        <i class="fas fa-times"></i>
+      </button>
+
+      <div class="w-12 h-12 rounded-2xl bg-cyan-500/10 text-cyan-500 flex items-center justify-center text-xl mx-auto mb-3">
+        <i class="fas fa-shield-halved"></i>
+      </div>
+      
+      <h4 class="text-lg font-bold text-slate-900 dark:text-white font-heading">Verifikasi Pemilik</h4>
+      <p class="text-xs text-slate-500 dark:text-slate-400 mt-1 mb-5">
+        Masukkan PIN Pemilik untuk membuka hak akses mengunggah dan mengedit dokumen sertifikat:
+      </p>
+
+      <form id="adminAuthForm" class="space-y-4">
+        <div>
+          <input type="password" id="adminPinInput" required placeholder="Masukkan PIN..." class="w-full text-center tracking-widest px-4 py-3 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-sm text-slate-900 dark:text-white focus:outline-none focus:border-cyan-500 font-mono font-bold" />
+          <p id="adminAuthError" class="text-[11px] text-rose-500 mt-1.5 hidden font-semibold">PIN yang Anda masukkan salah!</p>
+        </div>
+        <button type="submit" class="w-full py-3 rounded-xl bg-gradient-to-r from-cyan-600 to-indigo-600 hover:from-cyan-500 hover:to-indigo-500 text-white text-xs font-bold shadow-md shadow-cyan-500/20 transition active:scale-95">
+          Buka Kunci Akses
+        </button>
+      </form>
+    </div>
+  </div>
 
   <!-- ==================== MODAL FORM: INPUT / EDIT KREDENSIAL ==================== -->
   <div id="credentialModal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4 bg-slate-950/75 backdrop-blur-sm transition-all duration-300">
@@ -1429,6 +1470,126 @@
     const btnCancelModal = document.getElementById('btnCancelModal');
     const btnResetCertificates = document.getElementById('btnResetCertificates');
 
+    // Admin / Owner Auth Elements
+    const adminAuthModal = document.getElementById('adminAuthModal');
+    const btnCloseAuthModal = document.getElementById('btnCloseAuthModal');
+    const adminAuthForm = document.getElementById('adminAuthForm');
+    const adminPinInput = document.getElementById('adminPinInput');
+    const adminAuthError = document.getElementById('adminAuthError');
+    const adminControlsGroup = document.getElementById('adminControlsGroup');
+    const btnTriggerAuthModal = document.getElementById('btnTriggerAuthModal');
+    const btnLockAdmin = document.getElementById('btnLockAdmin');
+
+    const VALID_PINS = ['fahadcilamaya11'];
+
+    const isOwnerAuthenticated = () => {
+      return localStorage.getItem('fahad_owner_auth') === 'true';
+    };
+
+    const updateAdminUI = () => {
+      const isAuth = isOwnerAuthenticated();
+      if (adminControlsGroup) {
+        if (isAuth) {
+          adminControlsGroup.classList.remove('hidden');
+          adminControlsGroup.classList.add('flex');
+        } else {
+          adminControlsGroup.classList.add('hidden');
+          adminControlsGroup.classList.remove('flex');
+        }
+      }
+      if (btnTriggerAuthModal) {
+        if (isAuth) {
+          btnTriggerAuthModal.classList.add('hidden');
+        } else {
+          btnTriggerAuthModal.classList.remove('hidden');
+        }
+      }
+    };
+
+    const openAdminAuthModal = () => {
+      if (adminAuthModal) {
+        adminAuthModal.classList.remove('hidden');
+        if (adminPinInput) {
+          adminPinInput.value = '';
+          adminPinInput.classList.remove('border-rose-500');
+          setTimeout(() => adminPinInput.focus(), 150);
+        }
+        if (adminAuthError) adminAuthError.classList.add('hidden');
+      }
+    };
+
+    const closeAdminAuthModal = () => {
+      if (adminAuthModal) {
+        adminAuthModal.classList.add('hidden');
+        if (adminAuthError) adminAuthError.classList.add('hidden');
+      }
+    };
+
+    if (btnTriggerAuthModal) {
+      btnTriggerAuthModal.addEventListener('click', openAdminAuthModal);
+    }
+    if (btnCloseAuthModal) {
+      btnCloseAuthModal.addEventListener('click', closeAdminAuthModal);
+    }
+    if (adminAuthModal) {
+      adminAuthModal.addEventListener('click', (e) => {
+        if (e.target === adminAuthModal) closeAdminAuthModal();
+      });
+    }
+
+    if (adminAuthForm) {
+      adminAuthForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const pin = adminPinInput ? adminPinInput.value.trim() : '';
+        if (VALID_PINS.includes(pin)) {
+          localStorage.setItem('fahad_owner_auth', 'true');
+          closeAdminAuthModal();
+          updateAdminUI();
+          renderCredentials();
+
+          if (toastNotification) {
+            const toastHead = toastNotification.querySelector('h5');
+            const toastMsg = toastNotification.querySelector('p');
+            if (toastHead) toastHead.textContent = "Akses Pemilik Terbuka!";
+            if (toastMsg) toastMsg.textContent = "Mode pemilik aktif. Sekarang Anda bisa menambah, mengedit, dan mengunggah dokumen sertifikat.";
+            toastNotification.classList.remove('translate-y-28', 'opacity-0');
+            toastNotification.classList.add('translate-y-0', 'opacity-100');
+            setTimeout(() => {
+              toastNotification.classList.add('translate-y-28', 'opacity-0');
+              toastNotification.classList.remove('translate-y-0', 'opacity-100');
+            }, 4000);
+          }
+        } else {
+          if (adminAuthError) adminAuthError.classList.remove('hidden');
+          if (adminPinInput) {
+            adminPinInput.classList.add('border-rose-500');
+            adminPinInput.focus();
+          }
+        }
+      });
+    }
+
+    if (btnLockAdmin) {
+      btnLockAdmin.addEventListener('click', () => {
+        localStorage.removeItem('fahad_owner_auth');
+        updateAdminUI();
+        renderCredentials();
+
+        if (toastNotification) {
+          const toastHead = toastNotification.querySelector('h5');
+          const toastMsg = toastNotification.querySelector('p');
+          if (toastHead) toastHead.textContent = "Mode Pemilik Dikunci";
+          if (toastMsg) toastMsg.textContent = "Akses tambah dan edit sertifikat berhasil dinonaktifkan (Kembali ke Mode Pengunjung Publik).";
+          toastNotification.classList.remove('translate-y-28', 'opacity-0');
+          toastNotification.classList.add('translate-y-0', 'opacity-100');
+          setTimeout(() => {
+            toastNotification.classList.add('translate-y-28', 'opacity-0');
+            toastNotification.classList.remove('translate-y-0', 'opacity-100');
+          }, 3500);
+        }
+      });
+    }
+
     const certIdInput = document.getElementById('certId');
     const certTitleInput = document.getElementById('certTitle');
     const certIssuerInput = document.getElementById('certIssuer');
@@ -1548,6 +1709,11 @@
     }
 
     const openModal = async (isEdit = false, item = null) => {
+      if (!isOwnerAuthenticated()) {
+        openAdminAuthModal();
+        return;
+      }
+
       if (isEdit && item) {
         modalTitle.textContent = "Edit Sertifikat";
         certIdInput.value = item.id;
@@ -1690,12 +1856,20 @@
     }
 
     window.editCredential = (id) => {
+      if (!isOwnerAuthenticated()) {
+        openAdminAuthModal();
+        return;
+      }
       const list = getStoredCredentials();
       const item = list.find(c => String(c.id) === String(id));
       if (item) openModal(true, item);
     };
 
     window.deleteCredential = async (id) => {
+      if (!isOwnerAuthenticated()) {
+        openAdminAuthModal();
+        return;
+      }
       if (confirm("Apakah Anda yakin ingin menghapus sertifikat ini?")) {
         await deleteCertFile(id);
         const list = getStoredCredentials().filter(c => String(c.id) !== String(id));
@@ -2020,11 +2194,23 @@
       if (!grid) return;
 
       const list = getStoredCredentials();
+      const isAuth = isOwnerAuthenticated();
       grid.innerHTML = "";
 
       list.forEach((item) => {
         const card = document.createElement('div');
         card.className = "glass-card rounded-2xl p-6 sm:p-7 flex flex-col justify-between hover:shadow-2xl hover:-translate-y-1.5 transition-all duration-300 border border-slate-200 dark:border-slate-800/80 group relative overflow-hidden";
+
+        const quickActionHtml = isAuth ? `
+          <div class="flex items-center gap-1 opacity-60 group-hover:opacity-100 transition-opacity">
+            <button onclick="editCredential('${item.id}')" title="Edit Sertifikat Langsung" class="w-7 h-7 rounded-lg bg-slate-200/60 dark:bg-slate-800 hover:bg-indigo-500 hover:text-white text-slate-500 dark:text-slate-400 flex items-center justify-center text-[10px] transition">
+              <i class="fas fa-pen"></i>
+            </button>
+            <button onclick="deleteCredential('${item.id}')" title="Hapus Sertifikat" class="w-7 h-7 rounded-lg bg-slate-200/60 dark:bg-slate-800 hover:bg-rose-500 hover:text-white text-slate-500 dark:text-slate-400 flex items-center justify-center text-[10px] transition">
+              <i class="fas fa-trash"></i>
+            </button>
+          </div>
+        ` : '';
 
         card.innerHTML = `
           <div>
@@ -2039,15 +2225,7 @@
                   ${item.date}
                 </span>
 
-                <!-- Quick Action: Edit / Delete on Web Interface -->
-                <div class="flex items-center gap-1 opacity-40 group-hover:opacity-100 transition-opacity">
-                  <button onclick="editCredential(${item.id})" title="Edit Sertifikat Langsung" class="w-7 h-7 rounded-lg bg-slate-200/60 dark:bg-slate-800 hover:bg-indigo-500 hover:text-white text-slate-500 dark:text-slate-400 flex items-center justify-center text-[10px] transition">
-                    <i class="fas fa-pen"></i>
-                  </button>
-                  <button onclick="deleteCredential(${item.id})" title="Hapus Sertifikat" class="w-7 h-7 rounded-lg bg-slate-200/60 dark:bg-slate-800 hover:bg-rose-500 hover:text-white text-slate-500 dark:text-slate-400 flex items-center justify-center text-[10px] transition">
-                    <i class="fas fa-trash"></i>
-                  </button>
-                </div>
+                ${quickActionHtml}
               </div>
             </div>
 
@@ -2069,12 +2247,12 @@
 
           <!-- Bottom Action Buttons: Exact Style Reffi Fauzi -->
           <div class="pt-4 border-t border-slate-100 dark:border-slate-800/80 flex items-center justify-between gap-3 text-xs">
-            <button onclick="previewCredential(${item.id})" class="font-bold text-cyan-600 dark:text-cyan-400 hover:text-cyan-500 flex items-center gap-1.5 transition">
+            <button onclick="previewCredential('${item.id}')" class="font-bold text-cyan-600 dark:text-cyan-400 hover:text-cyan-500 flex items-center gap-1.5 transition">
               <span>Lihat Sertifikat</span>
               <i class="fas fa-arrow-right text-[10px]"></i>
             </button>
 
-            <button onclick="previewPdfDoc(${item.id})" class="px-3 py-1.5 rounded-lg border border-rose-500/30 text-rose-600 dark:text-rose-400 bg-rose-50 dark:bg-rose-500/10 hover:bg-rose-100 dark:hover:bg-rose-500/20 font-semibold flex items-center gap-1.5 transition">
+            <button onclick="previewPdfDoc('${item.id}')" class="px-3 py-1.5 rounded-lg border border-rose-500/30 text-rose-600 dark:text-rose-400 bg-rose-50 dark:bg-rose-500/10 hover:bg-rose-100 dark:hover:bg-rose-500/20 font-semibold flex items-center gap-1.5 transition">
               <i class="fas fa-file-pdf"></i>
               <span>Dokumen PDF</span>
             </button>
@@ -2085,7 +2263,16 @@
       });
     };
 
-    // Initialize credentials on page load
+    // Check URL query parameters (e.g. ?admin or ?owner or #admin)
+    const urlParams = new URLSearchParams(window.location.search);
+    if (urlParams.has('admin') || urlParams.has('owner') || window.location.hash === '#admin') {
+      if (!isOwnerAuthenticated()) {
+        openAdminAuthModal();
+      }
+    }
+
+    // Initialize credentials & admin UI on page load
+    updateAdminUI();
     renderCredentials();
   </script>
 
