@@ -1315,8 +1315,8 @@
         issuer: "Fakultas Ilmu Komputer – Universitas Buana Perjuangan Karawang",
         date: "Desember 2024",
         category: "INFORMASI TEKNOLOGI DAN KOMUNIKASI",
-        description: "Mengikuti Seminar Nasional Fakultas Ilmu Komputer dengan tema 'Artificial Intelligence in the World of Data Science: Membuka Kekuatan Data'. Memperoleh wawasan mengenai perkembangan teknologi kecerdasan buatan, pemanfaatan ilmu data analisis, serta penerapan AI dalam pengolahan dan integrasi data.",
-        pdfUrl: "assets/certificates/Sertifikat Fahad Abdul Azis.pdf"
+        description: "Mengikuti Seminar Nasional Fakultas Ilmu Komputer dengan tema 'Artificial Intelligence in the World of Data Science: Unlocking The Power Of Data'. Memperoleh wawasan mengenai perkembangan teknologi kecerdasan buatan, pemanfaatan ilmu data analisis, serta penerapan AI dalam pengolahan dan integrasi data.",
+        pdfUrl: "assets/certificates/Seminar_Nasional_AI_Data_Science_2024.jpg"
       },
       {
         id: 3,
@@ -1356,19 +1356,19 @@
       },
       {
         id: 7,
-        title: "Ijazah S1 Teknik Informatika (IPK 3,38)",
-        issuer: "Universitas Buana Perjuangan Karawang",
+        title: "Surat Keterangan Lulus (SKL) S1 Teknik Informatika",
+        issuer: "Fakultas Ilmu Komputer – Universitas Buana Perjuangan Karawang",
         date: "Tahun 2022 – 2026",
         category: "PENDIDIKAN RESMI SARJANA",
-        description: "Kelulusan sarjana teknik informatika dengan IPK 3,38 (Tahun 2022 - 2026). Menguasai rekayasa sistem, logika algoritma, administrasi basis data, kedisiplinan kerja tim, serta kepatuhan standar industri operasional.",
-        pdfUrl: "assets/certificates/Sertifikat Fahad Abdul Azis.pdf"
+        description: "Surat Keterangan Lulus resmi (Nomor: 693/D/SKL/2026) Program Sarjana (S1) Teknik Informatika Fakultas Ilmu Komputer Universitas Buana Perjuangan Karawang berdasarkan SK Yudisium Nomor: 028/SK/D/A/VIII/2026.",
+        pdfUrl: "assets/certificates/Surat_Keterangan_Lulus_S1_Fahad.jpg"
       }
     ];
 
     const getStoredCredentials = () => {
-      const stored = localStorage.getItem('fahad_kemnaker_certs_v6');
+      const stored = localStorage.getItem('fahad_kemnaker_certs_v7');
       if (!stored) {
-        localStorage.setItem('fahad_kemnaker_certs_v6', JSON.stringify(DEFAULT_CREDENTIALS));
+        localStorage.setItem('fahad_kemnaker_certs_v7', JSON.stringify(DEFAULT_CREDENTIALS));
         return DEFAULT_CREDENTIALS;
       }
       try {
@@ -1446,7 +1446,7 @@
           ...item,
           pdfUrl: item.pdfUrl && item.pdfUrl.startsWith('data:') ? `idb:${item.id}` : (item.pdfUrl || "")
         }));
-        localStorage.setItem('fahad_kemnaker_certs_v6', JSON.stringify(safeData));
+        localStorage.setItem('fahad_kemnaker_certs_v7', JSON.stringify(safeData));
       } catch (err) {
         console.warn('LocalStorage save error:', err);
       }
@@ -1839,6 +1839,7 @@
     if (btnResetCertificates) {
       btnResetCertificates.addEventListener('click', () => {
         if (confirm("Kembalikan seluruh daftar sertifikat ke data resmi SIAPkerja Kemnaker?")) {
+          localStorage.removeItem('fahad_kemnaker_certs_v7');
           localStorage.removeItem('fahad_kemnaker_certs_v6');
           localStorage.removeItem('fahad_kemnaker_certs_v5');
           localStorage.removeItem('fahad_kemnaker_certs_v4');
