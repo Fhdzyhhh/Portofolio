@@ -1362,26 +1362,18 @@
         category: "PENDIDIKAN RESMI SARJANA",
         description: "Kelulusan sarjana teknik informatika dengan IPK 3,38 (Tahun 2022 - 2026). Menguasai rekayasa sistem, logika algoritma, administrasi basis data, kedisiplinan kerja tim, serta kepatuhan standar industri operasional.",
         pdfUrl: "assets/certificates/Sertifikat Fahad Abdul Azis.pdf"
-      },
-      {
-        id: 8,
-        title: "Administrasi Perkantoran & MS Office",
-        issuer: "Kompetensi Administrasi Data",
-        date: "2024 – 2026",
-        category: "ADMINISTRASI DATA",
-        description: "Penguasaan administrasi data digital, pengolahan spreadsheet & kalkulasi formula laporan di Excel, pembuatan dokumentasi SOP di Word, serta slide presentasi operasional kerja.",
-        pdfUrl: ""
       }
     ];
 
     const getStoredCredentials = () => {
-      const stored = localStorage.getItem('fahad_kemnaker_certs_v5');
+      const stored = localStorage.getItem('fahad_kemnaker_certs_v6');
       if (!stored) {
-        localStorage.setItem('fahad_kemnaker_certs_v5', JSON.stringify(DEFAULT_CREDENTIALS));
+        localStorage.setItem('fahad_kemnaker_certs_v6', JSON.stringify(DEFAULT_CREDENTIALS));
         return DEFAULT_CREDENTIALS;
       }
       try {
-        return JSON.parse(stored);
+        const parsed = JSON.parse(stored);
+        return parsed.filter(item => String(item.id) !== '8' && !item.title.toLowerCase().includes('administrasi perkantoran'));
       } catch (err) {
         return DEFAULT_CREDENTIALS;
       }
@@ -1454,7 +1446,7 @@
           ...item,
           pdfUrl: item.pdfUrl && item.pdfUrl.startsWith('data:') ? `idb:${item.id}` : (item.pdfUrl || "")
         }));
-        localStorage.setItem('fahad_kemnaker_certs_v5', JSON.stringify(safeData));
+        localStorage.setItem('fahad_kemnaker_certs_v6', JSON.stringify(safeData));
       } catch (err) {
         console.warn('LocalStorage save error:', err);
       }
@@ -1847,6 +1839,7 @@
     if (btnResetCertificates) {
       btnResetCertificates.addEventListener('click', () => {
         if (confirm("Kembalikan seluruh daftar sertifikat ke data resmi SIAPkerja Kemnaker?")) {
+          localStorage.removeItem('fahad_kemnaker_certs_v6');
           localStorage.removeItem('fahad_kemnaker_certs_v5');
           localStorage.removeItem('fahad_kemnaker_certs_v4');
           localStorage.removeItem('fahad_certificates_data_v2');
