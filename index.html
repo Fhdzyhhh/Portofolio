@@ -1307,7 +1307,7 @@
         date: "September 2025",
         category: "INFORMASI TEKNOLOGI DAN KOMUNIKASI",
         description: "Menyelesaikan program pembelajaran dan ujian Huawei ICT Academy mengenai teknologi kecerdasan buatan (Artificial Intelligence) dan penerapannya. Memperoleh pemahaman mendalam mengenai konsep dasar AI, teknologi AI, serta penerapannya dalam bidang informasi teknologi.",
-        pdfUrl: ""
+        pdfUrl: "assets/certificates/13_Sertifikasi_Huawei_AI_and_Applications.jpg"
       },
       {
         id: 2,
@@ -1316,7 +1316,7 @@
         date: "Desember 2024",
         category: "INFORMASI TEKNOLOGI DAN KOMUNIKASI",
         description: "Mengikuti Seminar Nasional Fakultas Ilmu Komputer dengan tema 'Artificial Intelligence in the World of Data Science: Membuka Kekuatan Data'. Memperoleh wawasan mengenai perkembangan teknologi kecerdasan buatan, pemanfaatan ilmu data analisis, serta penerapan AI dalam pengolahan dan integrasi data.",
-        pdfUrl: ""
+        pdfUrl: "assets/certificates/Sertifikat Fahad Abdul Azis.pdf"
       },
       {
         id: 3,
@@ -1325,7 +1325,7 @@
         date: "Desember 2024",
         category: "INFORMASI TEKNOLOGI DAN KOMUNIKASI",
         description: "Mengikuti Seminar Kewirausahaan dengan tema 'Kewirausahaan Teknologi di Indonesia: Ide ke Produk dalam Ekosistem Startup yang Berkembang'. Memperoleh wawasan mengenai kewirausahaan berbasis teknologi, pengembangan ide menjadi produk teruji, serta peluang membangun bisnis dalam ekosistem startup.",
-        pdfUrl: ""
+        pdfUrl: "assets/certificates/08_Seminar_Kewirausahaan_2024.jpg"
       },
       {
         id: 4,
@@ -1334,7 +1334,7 @@
         date: "September 2024",
         category: "INFORMASI TEKNOLOGI DAN KOMUNIKASI",
         description: "Mengikuti kegiatan Softskill dengan tema 'Etika dan Budaya Kerja' yang diselenggarakan melalui kerja sama Fakultas Ilmu Komputer UBP Karawang dengan Tim Psikologi. Memperoleh pemahaman mengenai etika profesional, sikap disiplin, komunikasi efektif, tanggung jawab, serta budaya kerja dalam lingkungan profesional.",
-        pdfUrl: ""
+        pdfUrl: "assets/certificates/Sertifikat Softskil Fahad Abdul Azis.jpg"
       },
       {
         id: 5,
@@ -1343,7 +1343,7 @@
         date: "Juni 2023",
         category: "PRODUKTIVITAS & KEPEMIMPINAN",
         description: "Kegiatan Latihan Dasar Kepemimpinan (LDKK) Angkatan 2022 UBP Karawang dengan tema 'Lead With Discipline and Good Attitude'. Bertujuan untuk membangun kedisiplinan, tanggung jawab, kepemimpinan, kerja sama tim solid, serta membentuk sikap dan karakter kerja profesional.",
-        pdfUrl: ""
+        pdfUrl: "assets/certificates/11_LDKK_2022.jpg"
       },
       {
         id: 6,
@@ -1352,7 +1352,7 @@
         date: "Sep 2024 – Jan 2025",
         category: "PENGALAMAN KERJA IT",
         description: "Bukti resmi penyelesaian magang dalam pengembangan aplikasi mobile web internal perusahaan, perancangan antarmuka, pengelolaan dan integrasi data, pengujian aplikasi, serta kepatuhan penuh terhadap SOP tim IT.",
-        pdfUrl: ""
+        pdfUrl: "assets/certificates/Sertifikat KP Fahad Abdul Azis.jpg"
       },
       {
         id: 7,
@@ -1361,7 +1361,7 @@
         date: "Tahun 2022 – 2026",
         category: "PENDIDIKAN RESMI SARJANA",
         description: "Kelulusan sarjana teknik informatika dengan IPK 3,38 (Tahun 2022 - 2026). Menguasai rekayasa sistem, logika algoritma, administrasi basis data, kedisiplinan kerja tim, serta kepatuhan standar industri operasional.",
-        pdfUrl: ""
+        pdfUrl: "assets/certificates/Sertifikat Fahad Abdul Azis.pdf"
       },
       {
         id: 8,
@@ -1375,14 +1375,17 @@
     ];
 
     const getStoredCredentials = () => {
-      const stored = localStorage.getItem('fahad_kemnaker_certs_v4');
+      const stored = localStorage.getItem('fahad_kemnaker_certs_v5');
       if (!stored) {
-        localStorage.setItem('fahad_kemnaker_certs_v4', JSON.stringify(DEFAULT_CREDENTIALS));
+        localStorage.setItem('fahad_kemnaker_certs_v5', JSON.stringify(DEFAULT_CREDENTIALS));
         return DEFAULT_CREDENTIALS;
       }
       try {
         return JSON.parse(stored);
       } catch (err) {
+        return DEFAULT_CREDENTIALS;
+      }
+    };
         return DEFAULT_CREDENTIALS;
       }
     };
@@ -1454,7 +1457,7 @@
           ...item,
           pdfUrl: item.pdfUrl && item.pdfUrl.startsWith('data:') ? `idb:${item.id}` : (item.pdfUrl || "")
         }));
-        localStorage.setItem('fahad_kemnaker_certs_v4', JSON.stringify(safeData));
+        localStorage.setItem('fahad_kemnaker_certs_v5', JSON.stringify(safeData));
       } catch (err) {
         console.warn('LocalStorage save error:', err);
       }
@@ -1847,6 +1850,7 @@
     if (btnResetCertificates) {
       btnResetCertificates.addEventListener('click', () => {
         if (confirm("Kembalikan seluruh daftar sertifikat ke data resmi SIAPkerja Kemnaker?")) {
+          localStorage.removeItem('fahad_kemnaker_certs_v5');
           localStorage.removeItem('fahad_kemnaker_certs_v4');
           localStorage.removeItem('fahad_certificates_data_v2');
           localStorage.removeItem('fahad_certificates_data');
