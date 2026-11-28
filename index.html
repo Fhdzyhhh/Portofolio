@@ -15,6 +15,9 @@
 
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- PDF.js for rendering uploaded PDFs without browser iframe blocks -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
   <script>
     tailwind.config = {
       darkMode: 'class',
@@ -133,7 +136,7 @@
         </div>
         <div class="flex flex-col">
           <span class="font-heading font-extrabold text-lg sm:text-xl text-slate-900 dark:text-white tracking-tight flex items-center">
-            Fahad<span class="text-indigo-600 dark:text-indigo-400">.dev</span>
+            Fahad Abdul Azis
           </span>
           <span class="text-[10px] font-mono text-slate-500 dark:text-slate-400 -mt-1 tracking-wide">PORTFOLIO &amp; PROFIL</span>
         </div>
@@ -806,146 +809,37 @@
 
   <!-- ==================== SERTIFIKAT & PENCAPAIAN ==================== -->
   <section id="sertifikat" class="py-20 lg:py-28 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 border-t border-slate-200 dark:border-slate-800/80">
-    <div class="text-center max-w-2xl mx-auto mb-16">
-      <span class="text-xs font-mono font-bold tracking-wider text-amber-600 dark:text-amber-400 uppercase bg-amber-50 dark:bg-amber-950/60 px-3.5 py-1.5 rounded-full border border-amber-200 dark:border-amber-800">
-        05 / Sertifikat &amp; Pencapaian
-      </span>
-      <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white mt-4 font-heading">
-        Dokumen Kredensial &amp; Pencapaian Prestasi
-      </h2>
-      <p class="text-slate-600 dark:text-slate-400 text-sm mt-2">
-        Validasi resmi keahlian teknologi, sertifikasi pengalaman magang, ijazah akademik, dan kesiapan operasional kerja.
-      </p>
-    </div>
-
-    <!-- 4 Cards Balanced Grid -->
-    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+    
+    <!-- Section Header (Style Sesuai Reffi Fauzi) -->
+    <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6">
+      <div>
+        <span class="text-xs font-mono font-bold tracking-wider text-cyan-600 dark:text-cyan-400 uppercase bg-cyan-50 dark:bg-cyan-950/60 px-3.5 py-1.5 rounded-full border border-cyan-200 dark:border-cyan-800/60">
+          05 / KREDENSIAL
+        </span>
+        <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white mt-4 font-heading">
+          Pencapaian &amp; Sertifikat
+        </h2>
+      </div>
       
-      <!-- Card 1: Sertifikat Magang PT CGY -->
-      <div class="glass-card rounded-3xl p-6 sm:p-7 flex flex-col justify-between hover:shadow-2xl hover:-translate-y-1.5 transition-all duration-300 border-t-4 border-t-indigo-500 group relative overflow-hidden">
-        <div class="absolute top-0 right-0 w-24 h-24 bg-indigo-500/5 rounded-bl-full pointer-events-none"></div>
-        <div>
-          <div class="flex items-center justify-between text-xs font-mono text-slate-400 mb-4">
-            <span class="px-2.5 py-0.5 rounded bg-indigo-50 dark:bg-indigo-950/80 text-indigo-600 dark:text-indigo-400 font-bold border border-indigo-200 dark:border-indigo-800/60">KREDENSIAL 01</span>
-            <span class="text-emerald-500 font-semibold flex items-center gap-1"><i class="fas fa-check-circle"></i> Terverifikasi</span>
-          </div>
-
-          <div class="w-12 h-12 rounded-2xl bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 flex items-center justify-center text-xl mb-4 group-hover:scale-110 group-hover:bg-indigo-600 group-hover:text-white transition-all duration-300 shadow-sm">
-            <i class="fas fa-award"></i>
-          </div>
-
-          <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white font-heading mb-1 group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors">
-            Sertifikat IT Intern (Magang)
-          </h3>
-          <p class="text-xs font-semibold text-indigo-500 dark:text-indigo-400 mb-3 flex items-center gap-1">
-            <i class="fas fa-building text-[10px]"></i> PT Cakrawala Global Yaksa
-          </p>
-          
-          <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed mb-4">
-            Pengakuan resmi penyelesaian magang September 2024 – Januari 2025 dalam pengembangan mobile web internal, integrasi data, dan kepatuhan SOP tim IT.
-          </p>
-        </div>
-
-        <div class="pt-4 border-t border-slate-100 dark:border-slate-800/80 flex items-center justify-between text-xs">
-          <span class="text-slate-500 font-mono text-[11px]"><i class="far fa-calendar-alt mr-1"></i>Sep 2024 - Jan 2025</span>
-          <span class="font-bold text-emerald-600 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-950/60 px-2 py-0.5 rounded">Predikat Baik</span>
-        </div>
+      <div class="flex flex-wrap items-center gap-3">
+        <span class="text-xs font-mono text-slate-500 dark:text-slate-400 hidden sm:inline-block">
+          Lisensi &amp; Pelatihan Terverifikasi
+        </span>
+        <button id="btnOpenAddModal" class="px-4 py-2.5 bg-gradient-to-r from-cyan-600 to-indigo-600 hover:from-cyan-500 hover:to-indigo-500 text-white rounded-xl text-xs font-bold shadow-lg shadow-cyan-500/20 transition-all flex items-center gap-2 active:scale-95">
+          <i class="fas fa-plus"></i>
+          <span>Tambah Sertifikat Baru</span>
+        </button>
+        <button id="btnResetCertificates" title="Reset ke data bawaan" class="p-2.5 rounded-xl border border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-500 dark:text-slate-400 text-xs transition">
+          <i class="fas fa-rotate-left"></i>
+        </button>
       </div>
-
-      <!-- Card 2: Ijazah S1 UBP Karawang -->
-      <div class="glass-card rounded-3xl p-6 sm:p-7 flex flex-col justify-between hover:shadow-2xl hover:-translate-y-1.5 transition-all duration-300 border-t-4 border-t-purple-500 group relative overflow-hidden">
-        <div class="absolute top-0 right-0 w-24 h-24 bg-purple-500/5 rounded-bl-full pointer-events-none"></div>
-        <div>
-          <div class="flex items-center justify-between text-xs font-mono text-slate-400 mb-4">
-            <span class="px-2.5 py-0.5 rounded bg-purple-50 dark:bg-purple-950/80 text-purple-600 dark:text-purple-400 font-bold border border-purple-200 dark:border-purple-800/60">KREDENSIAL 02</span>
-            <span class="text-emerald-500 font-semibold flex items-center gap-1"><i class="fas fa-check-circle"></i> Ijazah Resmi</span>
-          </div>
-
-          <div class="w-12 h-12 rounded-2xl bg-purple-500/10 text-purple-600 dark:text-purple-400 flex items-center justify-center text-xl mb-4 group-hover:scale-110 group-hover:bg-purple-600 group-hover:text-white transition-all duration-300 shadow-sm">
-            <i class="fas fa-graduation-cap"></i>
-          </div>
-
-          <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white font-heading mb-1 group-hover:text-purple-600 dark:group-hover:text-purple-400 transition-colors">
-            Ijazah S1 Teknik Informatika
-          </h3>
-          <p class="text-xs font-semibold text-purple-500 dark:text-purple-400 mb-3 flex items-center gap-1">
-            <i class="fas fa-university text-[10px]"></i> UBP Karawang
-          </p>
-          
-          <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed mb-4">
-            Kelulusan sarjana tahun 2026 dengan IPK 3,38. Menguasai rekayasa sistem, algoritma komputasi, administrasi data, serta kesiapan standar industri.
-          </p>
-        </div>
-
-        <div class="pt-4 border-t border-slate-100 dark:border-slate-800/80 flex items-center justify-between text-xs">
-          <span class="text-slate-500 font-mono text-[11px]"><i class="far fa-calendar-check mr-1"></i>Lulusan 2026</span>
-          <span class="font-bold text-purple-600 dark:text-purple-400 bg-purple-50 dark:bg-purple-950/60 px-2 py-0.5 rounded font-mono">IPK 3,38</span>
-        </div>
-      </div>
-
-      <!-- Card 3: Administrasi & Microsoft Office -->
-      <div class="glass-card rounded-3xl p-6 sm:p-7 flex flex-col justify-between hover:shadow-2xl hover:-translate-y-1.5 transition-all duration-300 border-t-4 border-t-emerald-500 group relative overflow-hidden">
-        <div class="absolute top-0 right-0 w-24 h-24 bg-emerald-500/5 rounded-bl-full pointer-events-none"></div>
-        <div>
-          <div class="flex items-center justify-between text-xs font-mono text-slate-400 mb-4">
-            <span class="px-2.5 py-0.5 rounded bg-emerald-50 dark:bg-emerald-950/80 text-emerald-600 dark:text-emerald-400 font-bold border border-emerald-200 dark:border-emerald-800/60">KREDENSIAL 03</span>
-            <span class="text-emerald-500 font-semibold flex items-center gap-1"><i class="fas fa-check-circle"></i> Praktik Siap</span>
-          </div>
-
-          <div class="w-12 h-12 rounded-2xl bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 flex items-center justify-center text-xl mb-4 group-hover:scale-110 group-hover:bg-emerald-600 group-hover:text-white transition-all duration-300 shadow-sm">
-            <i class="fas fa-file-excel"></i>
-          </div>
-
-          <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white font-heading mb-1 group-hover:text-emerald-600 dark:group-hover:text-emerald-400 transition-colors">
-            Administrasi &amp; MS Office
-          </h3>
-          <p class="text-xs font-semibold text-emerald-500 dark:text-emerald-400 mb-3 flex items-center gap-1">
-            <i class="fas fa-table text-[10px]"></i> Word, Excel, PowerPoint
-          </p>
-          
-          <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed mb-4">
-            Penguasaan administrasi data digital, pengolahan spreadsheet &amp; formula perhitungan harian di Excel, pembuatan dokumentasi SOP di Word, serta slide laporan.
-          </p>
-        </div>
-
-        <div class="pt-4 border-t border-slate-100 dark:border-slate-800/80 flex items-center justify-between text-xs">
-          <span class="text-slate-500 font-mono text-[11px]"><i class="fas fa-keyboard mr-1"></i>Office Suite</span>
-          <span class="font-bold text-emerald-600 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-950/60 px-2 py-0.5 rounded">Kompeten</span>
-        </div>
-      </div>
-
-      <!-- Card 4: Kesiapan Kerja & SOP Shift -->
-      <div class="glass-card rounded-3xl p-6 sm:p-7 flex flex-col justify-between hover:shadow-2xl hover:-translate-y-1.5 transition-all duration-300 border-t-4 border-t-cyan-500 group relative overflow-hidden">
-        <div class="absolute top-0 right-0 w-24 h-24 bg-cyan-500/5 rounded-bl-full pointer-events-none"></div>
-        <div>
-          <div class="flex items-center justify-between text-xs font-mono text-slate-400 mb-4">
-            <span class="px-2.5 py-0.5 rounded bg-cyan-50 dark:bg-cyan-950/80 text-cyan-600 dark:text-cyan-400 font-bold border border-cyan-200 dark:border-cyan-800/60">PENCAPAIAN 04</span>
-            <span class="text-emerald-500 font-semibold flex items-center gap-1"><i class="fas fa-shield-halved"></i> SOP Ready</span>
-          </div>
-
-          <div class="w-12 h-12 rounded-2xl bg-cyan-500/10 text-cyan-600 dark:text-cyan-400 flex items-center justify-center text-xl mb-4 group-hover:scale-110 group-hover:bg-cyan-600 group-hover:text-white transition-all duration-300 shadow-sm">
-            <i class="fas fa-clock"></i>
-          </div>
-
-          <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white font-heading mb-1 group-hover:text-cyan-600 dark:group-hover:text-cyan-400 transition-colors">
-            Kepatuhan SOP &amp; Sistem Shift
-          </h3>
-          <p class="text-xs font-semibold text-cyan-500 dark:text-cyan-400 mb-3 flex items-center gap-1">
-            <i class="fas fa-industry text-[10px]"></i> Produksi &amp; Operasional
-          </p>
-          
-          <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed mb-4">
-            Kedisiplinan penuh mengikuti SOP kerja perusahaan, siap bekerja sistem shift (1, 2, atau 3), komitmen ketepatan waktu, dan kerja sama tim yang solid.
-          </p>
-        </div>
-
-        <div class="pt-4 border-t border-slate-100 dark:border-slate-800/80 flex items-center justify-between text-xs">
-          <span class="text-slate-500 font-mono text-[11px]"><i class="fas fa-sync-alt mr-1"></i>Shift / Reguler</span>
-          <span class="font-bold text-cyan-600 dark:text-cyan-400 bg-cyan-50 dark:bg-cyan-950/60 px-2 py-0.5 rounded">100% Siap Kerja</span>
-        </div>
-      </div>
-
     </div>
+
+    <!-- Cards Grid (Dikelola & Ditampilkan Otomatis via JavaScript & LocalStorage) -->
+    <div id="credentialCardsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      <!-- Diisi secara dinamis oleh JavaScript -->
+    </div>
+
   </section>
 
   <!-- ==================== CONTACT SECTION ==================== -->
@@ -1086,6 +980,154 @@
     </div>
   </footer>
 
+  <!-- ==================== MODAL FORM: INPUT / EDIT KREDENSIAL ==================== -->
+  <div id="credentialModal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4 bg-slate-950/75 backdrop-blur-sm transition-all duration-300">
+    <div class="relative w-full max-w-xl bg-white dark:bg-slate-900 rounded-3xl p-6 sm:p-8 shadow-2xl border border-slate-200 dark:border-slate-800 max-h-[92vh] overflow-y-auto">
+      
+      <!-- Close Button -->
+      <button id="btnCloseModal" class="absolute top-5 right-5 text-slate-400 hover:text-slate-600 dark:hover:text-white p-2 rounded-xl transition">
+        <i class="fas fa-times text-base"></i>
+      </button>
+
+      <div class="flex items-center gap-3 mb-6">
+        <div class="w-10 h-10 rounded-xl bg-cyan-500/10 text-cyan-500 flex items-center justify-center text-lg">
+          <i class="fas fa-certificate"></i>
+        </div>
+        <div>
+          <h3 id="modalTitle" class="text-xl font-bold text-slate-900 dark:text-white font-heading">Tambah Sertifikat Baru</h3>
+          <p class="text-xs text-slate-500">Upload foto sertifikat atau file PDF langsung dari perangkat Anda</p>
+        </div>
+      </div>
+
+      <form id="credentialForm" class="space-y-4">
+        <input type="hidden" id="certId" value="" />
+
+        <div>
+          <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-slate-400 mb-1.5">
+            Nama / Judul Sertifikat *
+          </label>
+          <input type="text" id="certTitle" required placeholder="Contoh: Program Kreativitas Mahasiswa (PKM) 2025" class="w-full px-4 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/80 border border-slate-300 dark:border-slate-700 text-sm text-slate-900 dark:text-white focus:outline-none focus:border-cyan-500" />
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-slate-400 mb-1.5">
+              Lembaga / Penerbit *
+            </label>
+            <input type="text" id="certIssuer" required placeholder="Contoh: Kemahasiswaan UBP &amp; BELMAWA" class="w-full px-4 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/80 border border-slate-300 dark:border-slate-700 text-sm text-slate-900 dark:text-white focus:outline-none focus:border-cyan-500" />
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-slate-400 mb-1.5">
+              Periode / Tanggal *
+            </label>
+            <input type="text" id="certDate" required placeholder="Contoh: Mei – Juni 2025" class="w-full px-4 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/80 border border-slate-300 dark:border-slate-700 text-sm text-slate-900 dark:text-white focus:outline-none focus:border-cyan-500" />
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-slate-400 mb-1.5">
+            Deskripsi / Keterangan Pencapaian *
+          </label>
+          <textarea id="certDescription" rows="2" required placeholder="Jelaskan peran, ringkasan pencapaian, atau nomor registrasi dokumen..." class="w-full px-4 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/80 border border-slate-300 dark:border-slate-700 text-sm text-slate-900 dark:text-white focus:outline-none focus:border-cyan-500"></textarea>
+        </div>
+
+        <!-- UPLOAD SECTION (Foto atau PDF) -->
+        <div>
+          <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-slate-400 mb-1.5">
+            File Dokumen / Foto Sertifikat (JPG, PNG, WEBP, atau PDF)
+          </label>
+          
+          <div id="dropZone" class="border-2 border-dashed border-slate-300 dark:border-slate-700 hover:border-cyan-500 dark:hover:border-cyan-500 rounded-2xl p-4 text-center cursor-pointer bg-slate-50 dark:bg-slate-800/50 transition">
+            <input type="file" id="certFileInput" accept="image/*,application/pdf" class="hidden" />
+            
+            <div id="uploadPrompt" class="space-y-1.5 py-2">
+              <i class="fas fa-cloud-arrow-up text-3xl text-cyan-500"></i>
+              <p class="text-xs font-semibold text-slate-700 dark:text-slate-200">
+                Klik di sini untuk pilih Foto atau File PDF sertifikat
+              </p>
+              <p class="text-[11px] text-slate-400">
+                Mendukung upload gambar kamera/scan HP, PNG, JPEG, dan PDF
+              </p>
+            </div>
+
+            <!-- Preview Thumbnail Box -->
+            <div id="uploadPreviewBox" class="hidden relative pt-2">
+              <img id="uploadImgPreview" class="max-h-44 mx-auto rounded-xl object-contain border border-slate-300 dark:border-slate-700 shadow-md bg-white" />
+              <div id="uploadPdfPreview" class="hidden p-3 rounded-xl bg-slate-200 dark:bg-slate-800 text-xs flex items-center justify-center gap-2 font-mono text-cyan-500">
+                <i class="fas fa-file-pdf text-xl text-rose-500"></i>
+                <span id="uploadPdfName">dokumen.pdf</span>
+              </div>
+              <button type="button" id="btnRemoveUploadedFile" class="mt-2 text-[11px] font-semibold text-rose-500 hover:text-rose-600 flex items-center justify-center gap-1 mx-auto">
+                <i class="fas fa-trash"></i> Hapus &amp; Ganti File
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-slate-400 mb-1.5">
+            Atau Masukkan Link Dokumen Online (Google Drive / URL Web)
+          </label>
+          <input type="text" id="certPdfUrl" placeholder="https://drive.google.com/... atau link dokumen (opsional)" class="w-full px-4 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/80 border border-slate-300 dark:border-slate-700 text-sm text-slate-900 dark:text-white focus:outline-none focus:border-cyan-500" />
+        </div>
+
+        <div class="pt-4 border-t border-slate-200 dark:border-slate-800 flex items-center justify-end gap-3">
+          <button type="button" id="btnCancelModal" class="px-5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 text-slate-600 dark:text-slate-400 text-xs font-semibold hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+            Batal
+          </button>
+          <button type="submit" class="px-6 py-2.5 rounded-xl bg-gradient-to-r from-cyan-600 to-indigo-600 hover:from-cyan-500 hover:to-indigo-500 text-white text-xs font-bold shadow-md shadow-cyan-500/20 transition flex items-center gap-2 active:scale-95">
+            <i class="fas fa-save"></i>
+            <span>Simpan Sertifikat</span>
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL PREVIEW DOKUMEN / SERTIFIKAT (Sesuai Screenshot Reffi Fauzi) ==================== -->
+  <div id="credentialPreviewModal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-3 sm:p-6 bg-slate-950/85 backdrop-blur-md transition-all duration-300">
+    <div class="relative w-full max-w-4xl bg-slate-900 rounded-3xl p-5 sm:p-7 shadow-2xl border border-slate-800 flex flex-col max-h-[92vh]">
+      
+      <!-- Modal Header -->
+      <div class="flex items-start justify-between pb-4 border-b border-slate-800/80">
+        <div>
+          <span class="text-[11px] font-mono font-bold text-cyan-400 uppercase tracking-wider block">
+            SERTIFIKASI &amp; PENCAPAIAN
+          </span>
+          <h3 id="previewTitle" class="text-lg sm:text-xl font-bold text-white font-heading mt-1">
+            Program Kreativitas Mahasiswa (PKM) 2025
+          </h3>
+          <p id="previewIssuer" class="text-xs text-slate-400 mt-0.5">Kemahasiswaan UBP Karawang &amp; BELMAWA KEMDIKTISAINTEK RI</p>
+        </div>
+        <button id="btnClosePreviewModal" class="text-slate-400 hover:text-white p-2 rounded-xl transition text-lg">
+          <i class="fas fa-times"></i>
+        </button>
+      </div>
+
+      <!-- Modal Body: Image / Document Viewer -->
+      <div class="flex-1 my-4 overflow-y-auto min-h-[320px] flex items-center justify-center bg-slate-950/60 rounded-2xl border border-slate-800/80 p-2 sm:p-4">
+        <div id="previewContentContainer" class="w-full flex items-center justify-center">
+          <!-- Diisi via JS: <img> jika foto/gambar, <iframe> jika PDF, atau Canvas/HTML Mock jika belum upload -->
+        </div>
+      </div>
+
+      <!-- Modal Footer -->
+      <div class="pt-3 border-t border-slate-800/80 flex items-center justify-between gap-3 text-xs">
+        <div id="previewActionLeft">
+          <a id="btnOpenOriginalDoc" href="#" target="_blank" class="px-4 py-2.5 rounded-xl border border-slate-700 bg-slate-800/90 hover:bg-slate-700 text-slate-200 font-semibold flex items-center gap-2 transition">
+            <i class="fas fa-file-pdf text-rose-400"></i>
+            <span>Buka Dokumen Asli (PDF)</span>
+          </a>
+        </div>
+        <button id="btnClosePreviewModalBottom" class="px-5 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-white font-semibold transition">
+          Tutup
+        </button>
+      </div>
+
+    </div>
+  </div>
+
   <!-- ==================== TOAST NOTIFICATION ==================== -->
   <div id="toastNotification" class="fixed bottom-6 right-6 z-50 transform translate-y-28 opacity-0 transition-all duration-300 flex items-center gap-3.5 px-5 py-4 rounded-2xl bg-slate-900 text-white border border-emerald-500/50 shadow-2xl">
     <div class="w-8 h-8 rounded-full bg-emerald-500/20 text-emerald-400 flex items-center justify-center flex-shrink-0">
@@ -1214,6 +1256,837 @@
         }, 1200);
       });
     }
+    // --- 5. Interactive Credential & Certificate System (CRUD + File Upload & Viewer) ---
+    // Data Resmi Terverifikasi dari Profil SIAPkerja Kemnaker & Dokumen Pendidikan
+    const DEFAULT_CREDENTIALS = [
+      {
+        id: 1,
+        title: "Teknologi dan Aplikasi Kecerdasan Buatan",
+        issuer: "Akademi TIK Huawei (Huawei ICT Academy)",
+        date: "September 2025",
+        category: "INFORMASI TEKNOLOGI DAN KOMUNIKASI",
+        description: "Menyelesaikan program pembelajaran dan ujian Huawei ICT Academy mengenai teknologi kecerdasan buatan (Artificial Intelligence) dan penerapannya. Memperoleh pemahaman mendalam mengenai konsep dasar AI, teknologi AI, serta penerapannya dalam bidang informasi teknologi.",
+        pdfUrl: ""
+      },
+      {
+        id: 2,
+        title: "Seminar Nasional: Kecerdasan Buatan di Dunia Ilmu Data (AI & Data Science)",
+        issuer: "Fakultas Ilmu Komputer – Universitas Buana Perjuangan Karawang",
+        date: "Desember 2024",
+        category: "INFORMASI TEKNOLOGI DAN KOMUNIKASI",
+        description: "Mengikuti Seminar Nasional Fakultas Ilmu Komputer dengan tema 'Artificial Intelligence in the World of Data Science: Membuka Kekuatan Data'. Memperoleh wawasan mengenai perkembangan teknologi kecerdasan buatan, pemanfaatan ilmu data analisis, serta penerapan AI dalam pengolahan dan integrasi data.",
+        pdfUrl: ""
+      },
+      {
+        id: 3,
+        title: "Seminar Kewirausahaan – Kewirausahaan Teknologi di Indonesia",
+        issuer: "Universitas Buana Perjuangan Karawang",
+        date: "Desember 2024",
+        category: "INFORMASI TEKNOLOGI DAN KOMUNIKASI",
+        description: "Mengikuti Seminar Kewirausahaan dengan tema 'Kewirausahaan Teknologi di Indonesia: Ide ke Produk dalam Ekosistem Startup yang Berkembang'. Memperoleh wawasan mengenai kewirausahaan berbasis teknologi, pengembangan ide menjadi produk teruji, serta peluang membangun bisnis dalam ekosistem startup.",
+        pdfUrl: ""
+      },
+      {
+        id: 4,
+        title: "Seminar Softskill – Etika dan Budaya Kerja",
+        issuer: "Fakultas Ilmu Komputer UBP Karawang & Tim Psikologi",
+        date: "September 2024",
+        category: "INFORMASI TEKNOLOGI DAN KOMUNIKASI",
+        description: "Mengikuti kegiatan Softskill dengan tema 'Etika dan Budaya Kerja' yang diselenggarakan melalui kerja sama Fakultas Ilmu Komputer UBP Karawang dengan Tim Psikologi. Memperoleh pemahaman mengenai etika profesional, sikap disiplin, komunikasi efektif, tanggung jawab, serta budaya kerja dalam lingkungan profesional.",
+        pdfUrl: ""
+      },
+      {
+        id: 5,
+        title: "Kegiatan LDKK Angkatan 2022 – Memimpin Dengan Disiplin dan Bersikap Baik",
+        issuer: "Universitas Buana Perjuangan Karawang",
+        date: "Juni 2023",
+        category: "PRODUKTIVITAS & KEPEMIMPINAN",
+        description: "Kegiatan Latihan Dasar Kepemimpinan (LDKK) Angkatan 2022 UBP Karawang dengan tema 'Lead With Discipline and Good Attitude'. Bertujuan untuk membangun kedisiplinan, tanggung jawab, kepemimpinan, kerja sama tim solid, serta membentuk sikap dan karakter kerja profesional.",
+        pdfUrl: ""
+      },
+      {
+        id: 6,
+        title: "Sertifikat IT Intern (Magang)",
+        issuer: "PT Cakrawala Global Yaksa",
+        date: "Sep 2024 – Jan 2025",
+        category: "PENGALAMAN KERJA IT",
+        description: "Bukti resmi penyelesaian magang dalam pengembangan aplikasi mobile web internal perusahaan, perancangan antarmuka, pengelolaan dan integrasi data, pengujian aplikasi, serta kepatuhan penuh terhadap SOP tim IT.",
+        pdfUrl: ""
+      },
+      {
+        id: 7,
+        title: "Ijazah S1 Teknik Informatika (IPK 3,38)",
+        issuer: "Universitas Buana Perjuangan Karawang",
+        date: "Tahun 2022 – 2026",
+        category: "PENDIDIKAN RESMI SARJANA",
+        description: "Kelulusan sarjana teknik informatika dengan IPK 3,38 (Tahun 2022 - 2026). Menguasai rekayasa sistem, logika algoritma, administrasi basis data, kedisiplinan kerja tim, serta kepatuhan standar industri operasional.",
+        pdfUrl: ""
+      },
+      {
+        id: 8,
+        title: "Administrasi Perkantoran & MS Office",
+        issuer: "Kompetensi Administrasi Data",
+        date: "2024 – 2026",
+        category: "ADMINISTRASI DATA",
+        description: "Penguasaan administrasi data digital, pengolahan spreadsheet & kalkulasi formula laporan di Excel, pembuatan dokumentasi SOP di Word, serta slide presentasi operasional kerja.",
+        pdfUrl: ""
+      }
+    ];
+
+    const getStoredCredentials = () => {
+      const stored = localStorage.getItem('fahad_kemnaker_certs_v4');
+      if (!stored) {
+        localStorage.setItem('fahad_kemnaker_certs_v4', JSON.stringify(DEFAULT_CREDENTIALS));
+        return DEFAULT_CREDENTIALS;
+      }
+      try {
+        return JSON.parse(stored);
+      } catch (err) {
+        return DEFAULT_CREDENTIALS;
+      }
+    };
+
+    // --- INDEXEDDB STORAGE (Penyimpanan Tanpa Batas Kuota untuk Foto & PDF) ---
+    const initCertDB = () => {
+      return new Promise((resolve) => {
+        try {
+          const request = indexedDB.open('FahadCertsDB', 1);
+          request.onupgradeneeded = (e) => {
+            const db = e.target.result;
+            if (!db.objectStoreNames.contains('files')) {
+              db.createObjectStore('files');
+            }
+          };
+          request.onsuccess = (e) => resolve(e.target.result);
+          request.onerror = () => resolve(null);
+        } catch (err) {
+          resolve(null);
+        }
+      });
+    };
+
+    const saveCertFile = async (id, fileData) => {
+      try {
+        const db = await initCertDB();
+        if (!db) return false;
+        return new Promise((resolve) => {
+          const tx = db.transaction('files', 'readwrite');
+          const store = tx.objectStore('files');
+          store.put(fileData, String(id));
+          tx.oncomplete = () => resolve(true);
+          tx.onerror = () => resolve(false);
+        });
+      } catch (e) {
+        return false;
+      }
+    };
+
+    const getCertFile = async (id) => {
+      try {
+        const db = await initCertDB();
+        if (!db) return null;
+        return new Promise((resolve) => {
+          const tx = db.transaction('files', 'readonly');
+          const store = tx.objectStore('files');
+          const req = store.get(String(id));
+          req.onsuccess = () => resolve(req.result || null);
+          req.onerror = () => resolve(null);
+        });
+      } catch (e) {
+        return null;
+      }
+    };
+
+    const deleteCertFile = async (id) => {
+      try {
+        const db = await initCertDB();
+        if (!db) return;
+        const tx = db.transaction('files', 'readwrite');
+        tx.objectStore('files').delete(String(id));
+      } catch (e) {}
+    };
+
+    const saveStoredCredentials = (data) => {
+      try {
+        // Strip heavy base64 before saving to localStorage to prevent QuotaExceededError
+        const safeData = data.map(item => ({
+          ...item,
+          pdfUrl: item.pdfUrl && item.pdfUrl.startsWith('data:') ? `idb:${item.id}` : (item.pdfUrl || "")
+        }));
+        localStorage.setItem('fahad_kemnaker_certs_v4', JSON.stringify(safeData));
+      } catch (err) {
+        console.warn('LocalStorage save error:', err);
+      }
+      renderCredentials();
+    };
+
+    // Modal elements
+    const credentialModal = document.getElementById('credentialModal');
+    const modalTitle = document.getElementById('modalTitle');
+    const credentialForm = document.getElementById('credentialForm');
+    const btnOpenAddModal = document.getElementById('btnOpenAddModal');
+    const btnCloseModal = document.getElementById('btnCloseModal');
+    const btnCancelModal = document.getElementById('btnCancelModal');
+    const btnResetCertificates = document.getElementById('btnResetCertificates');
+
+    const certIdInput = document.getElementById('certId');
+    const certTitleInput = document.getElementById('certTitle');
+    const certIssuerInput = document.getElementById('certIssuer');
+    const certDateInput = document.getElementById('certDate');
+    const certDescInput = document.getElementById('certDescription');
+    const certPdfUrlInput = document.getElementById('certPdfUrl');
+    
+    // File upload elements
+    const dropZone = document.getElementById('dropZone');
+    const certFileInput = document.getElementById('certFileInput');
+    const uploadPrompt = document.getElementById('uploadPrompt');
+    const uploadPreviewBox = document.getElementById('uploadPreviewBox');
+    const uploadImgPreview = document.getElementById('uploadImgPreview');
+    const uploadPdfPreview = document.getElementById('uploadPdfPreview');
+    const uploadPdfName = document.getElementById('uploadPdfName');
+    const btnRemoveUploadedFile = document.getElementById('btnRemoveUploadedFile');
+
+    let currentUploadedDataUrl = "";
+
+    // Image compression helper using Canvas
+    const compressImage = (file, callback) => {
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        const img = new Image();
+        img.onload = () => {
+          const canvas = document.createElement('canvas');
+          let width = img.width;
+          let height = img.height;
+          const maxDim = 1200;
+
+          if (width > maxDim || height > maxDim) {
+            if (width > height) {
+              height = Math.round((height * maxDim) / width);
+              width = maxDim;
+            } else {
+              width = Math.round((width * maxDim) / height);
+              height = maxDim;
+            }
+          }
+
+          canvas.width = width;
+          canvas.height = height;
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0, width, height);
+          const compressedDataUrl = canvas.toDataURL('image/jpeg', 0.85);
+          callback(compressedDataUrl);
+        };
+        img.src = e.target.result;
+      };
+      reader.readAsDataURL(file);
+    };
+
+    const handleFileSelection = (file) => {
+      if (!file) return;
+
+      if (file.type.startsWith('image/')) {
+        compressImage(file, (dataUrl) => {
+          currentUploadedDataUrl = dataUrl;
+          uploadImgPreview.src = dataUrl;
+          uploadImgPreview.classList.remove('hidden');
+          uploadPdfPreview.classList.add('hidden');
+          uploadPrompt.classList.add('hidden');
+          uploadPreviewBox.classList.remove('hidden');
+        });
+      } else if (file.type === 'application/pdf') {
+        const reader = new FileReader();
+        reader.onload = (e) => {
+          currentUploadedDataUrl = e.target.result;
+          uploadPdfName.textContent = file.name;
+          uploadPdfPreview.classList.remove('hidden');
+          uploadImgPreview.classList.add('hidden');
+          uploadPrompt.classList.add('hidden');
+          uploadPreviewBox.classList.remove('hidden');
+        };
+        reader.readAsDataURL(file);
+      }
+    };
+
+    if (dropZone && certFileInput) {
+      dropZone.addEventListener('click', (e) => {
+        if (e.target !== btnRemoveUploadedFile && !btnRemoveUploadedFile.contains(e.target)) {
+          certFileInput.click();
+        }
+      });
+
+      certFileInput.addEventListener('change', (e) => {
+        const file = e.target.files[0];
+        handleFileSelection(file);
+      });
+
+      // Drag and Drop
+      dropZone.addEventListener('dragover', (e) => {
+        e.preventDefault();
+        dropZone.classList.add('border-cyan-500', 'bg-cyan-500/10');
+      });
+
+      dropZone.addEventListener('dragleave', () => {
+        dropZone.classList.remove('border-cyan-500', 'bg-cyan-500/10');
+      });
+
+      dropZone.addEventListener('drop', (e) => {
+        e.preventDefault();
+        dropZone.classList.remove('border-cyan-500', 'bg-cyan-500/10');
+        const file = e.dataTransfer.files[0];
+        handleFileSelection(file);
+      });
+    }
+
+    if (btnRemoveUploadedFile) {
+      btnRemoveUploadedFile.addEventListener('click', (e) => {
+        e.stopPropagation();
+        currentUploadedDataUrl = "";
+        certFileInput.value = "";
+        uploadPreviewBox.classList.add('hidden');
+        uploadPrompt.classList.remove('hidden');
+      });
+    }
+
+    const openModal = async (isEdit = false, item = null) => {
+      if (isEdit && item) {
+        modalTitle.textContent = "Edit Sertifikat";
+        certIdInput.value = item.id;
+        certTitleInput.value = item.title || "";
+        certIssuerInput.value = item.issuer || "";
+        certDateInput.value = item.date || "";
+        certDescInput.value = item.description || "";
+        
+        // Check IndexedDB first for existing uploaded file
+        const dbFile = await getCertFile(item.id);
+        currentUploadedDataUrl = dbFile || (item.pdfUrl && !item.pdfUrl.startsWith('idb:') ? item.pdfUrl : "");
+
+        if (currentUploadedDataUrl) {
+          if (currentUploadedDataUrl.startsWith('data:image') || currentUploadedDataUrl.match(/\.(jpg|jpeg|png|webp)/i)) {
+            uploadImgPreview.src = currentUploadedDataUrl;
+            uploadImgPreview.classList.remove('hidden');
+            uploadPdfPreview.classList.add('hidden');
+            uploadPrompt.classList.add('hidden');
+            uploadPreviewBox.classList.remove('hidden');
+            certPdfUrlInput.value = currentUploadedDataUrl.startsWith('http') ? currentUploadedDataUrl : "";
+          } else if (currentUploadedDataUrl.startsWith('data:application/pdf') || currentUploadedDataUrl.match(/\.pdf/i)) {
+            uploadPdfName.textContent = "Dokumen PDF Sertifikat";
+            uploadPdfPreview.classList.remove('hidden');
+            uploadImgPreview.classList.add('hidden');
+            uploadPrompt.classList.add('hidden');
+            uploadPreviewBox.classList.remove('hidden');
+            certPdfUrlInput.value = currentUploadedDataUrl.startsWith('http') ? currentUploadedDataUrl : "";
+          } else {
+            certPdfUrlInput.value = currentUploadedDataUrl;
+            uploadPreviewBox.classList.add('hidden');
+            uploadPrompt.classList.remove('hidden');
+          }
+        } else {
+          certPdfUrlInput.value = "";
+          uploadPreviewBox.classList.add('hidden');
+          uploadPrompt.classList.remove('hidden');
+        }
+      } else {
+        modalTitle.textContent = "Tambah Sertifikat Baru";
+        credentialForm.reset();
+        certIdInput.value = "";
+        currentUploadedDataUrl = "";
+        uploadPreviewBox.classList.add('hidden');
+        uploadPrompt.classList.remove('hidden');
+      }
+      credentialModal.classList.remove('hidden');
+    };
+
+    const closeModal = () => {
+      credentialModal.classList.add('hidden');
+    };
+
+    if (btnOpenAddModal) btnOpenAddModal.addEventListener('click', () => openModal(false));
+    if (btnCloseModal) btnCloseModal.addEventListener('click', closeModal);
+    if (btnCancelModal) btnCancelModal.addEventListener('click', closeModal);
+
+    credentialModal.addEventListener('click', (e) => {
+      if (e.target === credentialModal) closeModal();
+    });
+
+    if (credentialForm) {
+      credentialForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const submitBtn = credentialForm.querySelector('button[type="submit"]');
+        const origBtnText = submitBtn.innerHTML;
+        submitBtn.disabled = true;
+        submitBtn.innerHTML = '<i class="fas fa-circle-notch fa-spin"></i><span>Menyimpan...</span>';
+
+        try {
+          const currentList = getStoredCredentials();
+          let targetId = certIdInput.value;
+          if (!targetId) {
+            targetId = String(Date.now());
+          }
+
+          const manualUrl = certPdfUrlInput.value.trim();
+
+          // Save file into IndexedDB (supports unlimited file size!)
+          if (currentUploadedDataUrl) {
+            await saveCertFile(targetId, currentUploadedDataUrl);
+          }
+
+          const finalStoredUrl = manualUrl || (currentUploadedDataUrl ? `idb:${targetId}` : "");
+
+          const existingIdx = currentList.findIndex(c => String(c.id) === String(targetId));
+          if (existingIdx !== -1) {
+            currentList[existingIdx] = {
+              ...currentList[existingIdx],
+              title: certTitleInput.value.trim(),
+              issuer: certIssuerInput.value.trim(),
+              date: certDateInput.value.trim(),
+              description: certDescInput.value.trim(),
+              pdfUrl: finalStoredUrl
+            };
+          } else {
+            currentList.unshift({
+              id: targetId,
+              title: certTitleInput.value.trim(),
+              issuer: certIssuerInput.value.trim(),
+              date: certDateInput.value.trim(),
+              description: certDescInput.value.trim(),
+              pdfUrl: finalStoredUrl
+            });
+          }
+
+          saveStoredCredentials(currentList);
+          closeModal();
+
+          // Notification alert
+          if (toastNotification) {
+            const toastHead = toastNotification.querySelector('h5');
+            const toastMsg = toastNotification.querySelector('p');
+            if (toastHead) toastHead.textContent = "Sertifikat Berhasil Disimpan!";
+            if (toastMsg) toastMsg.textContent = "File dokumen telah tersimpan dan langsung aktif di website Anda.";
+            toastNotification.classList.remove('translate-y-28', 'opacity-0');
+            toastNotification.classList.add('translate-y-0', 'opacity-100');
+            setTimeout(() => {
+              toastNotification.classList.add('translate-y-28', 'opacity-0');
+              toastNotification.classList.remove('translate-y-0', 'opacity-100');
+            }, 3500);
+          }
+        } catch (err) {
+          alert("Pemberitahuan saat menyimpan: " + err.message);
+        } finally {
+          submitBtn.disabled = false;
+          submitBtn.innerHTML = origBtnText;
+        }
+      });
+    }
+
+    if (btnResetCertificates) {
+      btnResetCertificates.addEventListener('click', () => {
+        if (confirm("Kembalikan seluruh daftar sertifikat ke data resmi SIAPkerja Kemnaker?")) {
+          localStorage.removeItem('fahad_kemnaker_certs_v4');
+          localStorage.removeItem('fahad_certificates_data_v2');
+          localStorage.removeItem('fahad_certificates_data');
+          renderCredentials();
+        }
+      });
+    }
+
+    window.editCredential = (id) => {
+      const list = getStoredCredentials();
+      const item = list.find(c => String(c.id) === String(id));
+      if (item) openModal(true, item);
+    };
+
+    window.deleteCredential = async (id) => {
+      if (confirm("Apakah Anda yakin ingin menghapus sertifikat ini?")) {
+        await deleteCertFile(id);
+        const list = getStoredCredentials().filter(c => String(c.id) !== String(id));
+        saveStoredCredentials(list);
+      }
+    };
+
+    // --- PREVIEW MODAL LOGIC (Exact Visual Match with User's Screenshot) ---
+    const credentialPreviewModal = document.getElementById('credentialPreviewModal');
+    const previewTitle = document.getElementById('previewTitle');
+    const previewIssuer = document.getElementById('previewIssuer');
+    const previewContentContainer = document.getElementById('previewContentContainer');
+    const btnOpenOriginalDoc = document.getElementById('btnOpenOriginalDoc');
+    const btnClosePreviewModal = document.getElementById('btnClosePreviewModal');
+    const btnClosePreviewModalBottom = document.getElementById('btnClosePreviewModalBottom');
+
+    // Generates high-res visual certificate template for items where user hasn't uploaded a photo yet
+    const generateCertificateSvg = (item) => {
+      const isHuawei = item.issuer.toLowerCase().includes('huawei');
+      const isCompany = item.issuer.toLowerCase().includes('cakrawala');
+      
+      let orgBadge = `
+        <div class="flex items-center gap-2">
+          <div class="w-10 h-10 rounded-full bg-blue-600 text-white flex items-center justify-center font-sans font-bold text-sm shadow">UBP</div>
+          <div>
+            <span class="block text-[10px] font-sans font-bold uppercase tracking-widest text-slate-500">Pendidikan Resmi</span>
+            <span class="block text-xs font-sans font-extrabold text-blue-900">UNIVERSITAS BUANA PERJUANGAN KARAWANG</span>
+          </div>
+        </div>
+      `;
+
+      if (isHuawei) {
+        orgBadge = `
+          <div class="flex items-center gap-2.5">
+            <div class="w-10 h-10 rounded-xl bg-red-600 text-white flex items-center justify-center text-xl font-bold shadow">
+              <i class="fas fa-network-wired"></i>
+            </div>
+            <div>
+              <span class="block text-[10px] font-sans font-bold uppercase tracking-widest text-red-600">Huawei ICT Academy</span>
+              <span class="block text-xs font-sans font-extrabold text-slate-900">AKADEMI TIK HUAWEI INDONESIA</span>
+            </div>
+          </div>
+        `;
+      } else if (isCompany) {
+        orgBadge = `
+          <div class="flex items-center gap-2.5">
+            <div class="w-10 h-10 rounded-xl bg-indigo-600 text-white flex items-center justify-center text-xl font-bold shadow">
+              <i class="fas fa-building"></i>
+            </div>
+            <div>
+              <span class="block text-[10px] font-sans font-bold uppercase tracking-widest text-indigo-600">Program Magang Industri</span>
+              <span class="block text-xs font-sans font-extrabold text-slate-900">PT CAKRAWALA GLOBAL YAKSA</span>
+            </div>
+          </div>
+        `;
+      }
+
+      return `
+        <div class="w-full max-w-2xl bg-gradient-to-b from-white to-slate-50 text-slate-900 rounded-xl p-6 sm:p-10 shadow-2xl border-8 border-double border-indigo-950 font-serif relative overflow-hidden select-none">
+          <!-- Subtle watermark & corners -->
+          <div class="absolute -right-12 -bottom-12 w-48 h-48 bg-indigo-500/10 rounded-full pointer-events-none"></div>
+          <div class="absolute top-2 left-2 w-8 h-8 border-t-2 border-l-2 border-indigo-900"></div>
+          <div class="absolute top-2 right-2 w-8 h-8 border-t-2 border-r-2 border-indigo-900"></div>
+          <div class="absolute bottom-2 left-2 w-8 h-8 border-b-2 border-l-2 border-indigo-900"></div>
+          <div class="absolute bottom-2 right-2 w-8 h-8 border-b-2 border-r-2 border-indigo-900"></div>
+
+          <!-- Header Logos -->
+          <div class="flex items-center justify-between border-b-2 border-indigo-900/30 pb-4 mb-6">
+            ${orgBadge}
+            <span class="px-2.5 py-1 bg-amber-500/20 text-amber-800 border border-amber-500/40 rounded-full text-[10px] font-sans font-bold uppercase tracking-wider">
+              <i class="fas fa-check-circle mr-1"></i> Terverifikasi Resmi
+            </span>
+          </div>
+
+          <!-- Certificate Title -->
+          <div class="text-center my-6">
+            <h1 class="text-3xl sm:text-4xl font-extrabold tracking-wider text-slate-900 uppercase font-sans">SERTIFIKAT</h1>
+            <p class="text-xs sm:text-sm text-slate-500 italic mt-1">Diberikan Sebagai Bukti Kelulusan &amp; Pengakuan Kompetensi Kepada:</p>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-blue-950 mt-3 pb-1 border-b-2 border-indigo-900/40 inline-block font-sans tracking-tight">
+              FAHAD ABDUL AZIS
+            </h2>
+          </div>
+
+          <!-- Subject / Event -->
+          <div class="text-center max-w-xl mx-auto my-4 space-y-2">
+            <p class="text-xs sm:text-sm text-slate-600 leading-relaxed font-sans">
+              Telah berhasil menyelesaikan dan berpartisipasi penuh dalam:
+            </p>
+            <p class="text-base sm:text-lg font-bold text-indigo-900 font-sans">
+              "${item.title}"
+            </p>
+            <p class="text-xs text-slate-500 font-sans">
+              Diselenggarakan oleh: <span class="font-semibold text-slate-700">${item.issuer}</span> (${item.date})
+            </p>
+          </div>
+
+          <!-- Signatures & Seal -->
+          <div class="mt-8 pt-4 flex items-end justify-between text-center font-sans text-xs border-t border-slate-300">
+            <div>
+              <div class="w-24 border-b border-slate-800 mx-auto mb-1 font-mono text-[9px] text-slate-400">Ttd Resmi</div>
+              <p class="font-bold text-slate-800">${isCompany ? 'Direktur Utama' : 'Pimpinan / Dekan'}</p>
+              <p class="text-[10px] text-slate-500">${isCompany ? 'PT Cakrawala Global Yaksa' : 'UBP Karawang'}</p>
+            </div>
+
+            <!-- Golden Seal -->
+            <div class="w-14 h-14 rounded-full bg-gradient-to-tr from-amber-500 via-yellow-400 to-amber-600 shadow-md flex items-center justify-center text-white border-2 border-yellow-200">
+              <div class="text-center">
+                <i class="fas fa-medal text-lg"></i>
+                <span class="block text-[7px] font-bold tracking-tighter">VALID</span>
+              </div>
+            </div>
+
+            <div>
+              <div class="w-24 border-b border-slate-800 mx-auto mb-1 font-mono text-[9px] text-slate-400">Ttd Resmi</div>
+              <p class="font-bold text-slate-800">${isHuawei ? 'Instruktur Huawei' : 'Ketua Penyelenggara'}</p>
+              <p class="text-[10px] text-slate-500">Kredensial Digital</p>
+            </div>
+          </div>
+        </div>
+      `;
+    };
+
+    // Convert DataURL (Base64) to Blob URL for clean browser viewing without 'about:blank#blocked'
+    const dataUrlToBlobUrl = (dataUrl) => {
+      try {
+        const parts = dataUrl.split(',');
+        const mimeMatch = parts[0].match(/:(.*?);/);
+        const mime = mimeMatch ? mimeMatch[1] : 'application/pdf';
+        const bstr = atob(parts[1]);
+        let n = bstr.length;
+        const u8arr = new Uint8Array(n);
+        while (n--) {
+          u8arr[n] = bstr.charCodeAt(n);
+        }
+        const blob = new Blob([u8arr], { type: mime });
+        return URL.createObjectURL(blob);
+      } catch (err) {
+        return dataUrl;
+      }
+    };
+
+    // Render PDF reliably using PDF.js onto a Canvas (immune to Chromium iframe blocks)
+    const renderPdfWithPdfJs = (pdfData, container) => {
+      container.innerHTML = `
+        <div class="flex flex-col items-center justify-center p-3 w-full">
+          <div id="pdfLoadingSpinner" class="flex items-center gap-2 text-cyan-400 text-xs py-10">
+            <i class="fas fa-circle-notch fa-spin text-base"></i>
+            <span>Sedang memuat dokumen PDF...</span>
+          </div>
+          <canvas id="pdfRenderCanvas" class="max-h-[66vh] w-auto max-w-full object-contain rounded-xl shadow-2xl border border-slate-700 bg-white hidden"></canvas>
+        </div>
+      `;
+
+      const spinner = document.getElementById('pdfLoadingSpinner');
+      const canvas = document.getElementById('pdfRenderCanvas');
+
+      if (window.pdfjsLib) {
+        pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+
+        let source = pdfData;
+        if (typeof pdfData === 'string' && pdfData.startsWith('data:')) {
+          try {
+            const raw = atob(pdfData.split(',')[1]);
+            const uint8Array = new Uint8Array(raw.length);
+            for (let i = 0; i < raw.length; i++) {
+              uint8Array[i] = raw.charCodeAt(i);
+            }
+            source = { data: uint8Array };
+          } catch (e) {
+            source = pdfData;
+          }
+        }
+
+        const loadingTask = pdfjsLib.getDocument(source);
+        loadingTask.promise.then(pdf => {
+          pdf.getPage(1).then(page => {
+            const viewport = page.getViewport({ scale: 1.5 });
+            canvas.height = viewport.height;
+            canvas.width = viewport.width;
+            const ctx = canvas.getContext('2d');
+            const renderContext = {
+              canvasContext: ctx,
+              viewport: viewport
+            };
+
+            page.render(renderContext).promise.then(() => {
+              if (spinner) spinner.classList.add('hidden');
+              canvas.classList.remove('hidden');
+            });
+          }).catch(err => {
+            showPdfFallback(pdfData, container);
+          });
+        }).catch(err => {
+          showPdfFallback(pdfData, container);
+        });
+      } else {
+        showPdfFallback(pdfData, container);
+      }
+    };
+
+    const showPdfFallback = (pdfData, container) => {
+      const blobUrl = pdfData.startsWith('data:') ? dataUrlToBlobUrl(pdfData) : pdfData;
+      container.innerHTML = `
+        <div class="w-full flex flex-col items-center justify-center p-6 text-center">
+          <object data="${blobUrl}" type="application/pdf" class="w-full h-[65vh] rounded-xl border border-slate-700 bg-white shadow-xl">
+            <div class="py-12 px-6 glass-card rounded-2xl max-w-md mx-auto">
+              <i class="fas fa-file-pdf text-5xl text-rose-500 mb-4"></i>
+              <h4 class="text-base font-bold text-white mb-2">Dokumen PDF Tersedia</h4>
+              <p class="text-xs text-slate-400 mb-6">Klik tombol di bawah ini untuk membuka dokumen PDF di tab baru:</p>
+              <a href="${blobUrl}" target="_blank" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-rose-600 to-indigo-600 text-white font-bold text-xs inline-flex items-center gap-2 shadow-lg hover:scale-105 transition">
+                <i class="fas fa-external-link-alt"></i> Buka Dokumen PDF
+              </a>
+            </div>
+          </object>
+        </div>
+      `;
+    };
+
+    window.previewCredential = async (id) => {
+      const list = getStoredCredentials();
+      const item = list.find(c => String(c.id) === String(id));
+      if (!item) return;
+
+      previewTitle.textContent = item.title;
+      previewIssuer.textContent = item.issuer + " • " + item.date;
+
+      previewContentContainer.innerHTML = `
+        <div class="flex items-center gap-2 text-cyan-400 text-xs py-10">
+          <i class="fas fa-circle-notch fa-spin text-base"></i><span>Memuat dokumen sertifikat...</span>
+        </div>
+      `;
+
+      credentialPreviewModal.classList.remove('hidden');
+
+      // Check IndexedDB first for uploaded photo/PDF file
+      let fileUrl = await getCertFile(item.id);
+      if (!fileUrl && item.pdfUrl && !item.pdfUrl.startsWith('idb:')) {
+        fileUrl = item.pdfUrl;
+      }
+
+      previewContentContainer.innerHTML = "";
+
+      if (fileUrl) {
+        if (fileUrl.startsWith('data:image') || fileUrl.match(/\.(jpg|jpeg|png|webp|gif)/i)) {
+          // Image preview (JPG / PNG)
+          previewContentContainer.innerHTML = `
+            <img src="${fileUrl}" alt="${item.title}" class="max-h-[66vh] w-auto max-w-full object-contain rounded-xl shadow-2xl border border-slate-700 bg-white" />
+          `;
+          btnOpenOriginalDoc.onclick = null;
+          btnOpenOriginalDoc.href = fileUrl;
+          btnOpenOriginalDoc.target = "_blank";
+          btnOpenOriginalDoc.innerHTML = `<i class="fas fa-expand text-cyan-400"></i><span>Buka Foto Ukuran Penuh</span>`;
+          btnOpenOriginalDoc.classList.remove('hidden');
+        } else if (fileUrl.startsWith('data:application/pdf') || fileUrl.match(/\.pdf/i) || fileUrl.startsWith('blob:')) {
+          // PDF preview via PDF.js Canvas + Blob URL for opening in new tab
+          renderPdfWithPdfJs(fileUrl, previewContentContainer);
+
+          const safeBlobUrl = fileUrl.startsWith('data:') ? dataUrlToBlobUrl(fileUrl) : fileUrl;
+          btnOpenOriginalDoc.onclick = null;
+          btnOpenOriginalDoc.href = safeBlobUrl;
+          btnOpenOriginalDoc.target = "_blank";
+          btnOpenOriginalDoc.innerHTML = `<i class="fas fa-file-pdf text-rose-400"></i><span>Buka Dokumen Asli (PDF)</span>`;
+          btnOpenOriginalDoc.classList.remove('hidden');
+        } else {
+          // External URL (e.g. Google Drive link)
+          previewContentContainer.innerHTML = `
+            <div class="text-center py-10 px-6 glass-card rounded-2xl max-w-md mx-auto">
+              <i class="fas fa-file-lines text-5xl text-cyan-400 mb-3"></i>
+              <h4 class="text-base font-bold text-white mb-2">${item.title}</h4>
+              <p class="text-xs text-slate-400 mb-6 leading-relaxed">${item.description}</p>
+              <a href="${fileUrl}" target="_blank" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-gradient-to-r from-cyan-600 to-indigo-600 text-white font-bold text-xs shadow-lg shadow-cyan-500/20 hover:scale-105 transition">
+                <i class="fas fa-arrow-up-right-from-square"></i>
+                <span>Buka Dokumen / Link Asli</span>
+              </a>
+            </div>
+          `;
+          btnOpenOriginalDoc.onclick = null;
+          btnOpenOriginalDoc.href = fileUrl;
+          btnOpenOriginalDoc.target = "_blank";
+          btnOpenOriginalDoc.innerHTML = `<i class="fas fa-external-link-alt text-cyan-400"></i><span>Buka Tautan Asli</span>`;
+          btnOpenOriginalDoc.classList.remove('hidden');
+        }
+      } else {
+        // High-res visual template preview
+        previewContentContainer.innerHTML = generateCertificateSvg(item);
+        btnOpenOriginalDoc.href = "#";
+        btnOpenOriginalDoc.onclick = (e) => {
+          e.preventDefault();
+          window.print();
+        };
+        btnOpenOriginalDoc.innerHTML = `<i class="fas fa-print text-cyan-400"></i><span>Cetak / Simpan PDF</span>`;
+        btnOpenOriginalDoc.classList.remove('hidden');
+      }
+    };
+
+    window.previewPdfDoc = (id) => {
+      // Replicates the same modal viewer as "Lihat Sertifikat", exactly like Reffi Fauzi's site!
+      window.previewCredential(id);
+    };
+
+    if (btnClosePreviewModal) {
+      btnClosePreviewModal.addEventListener('click', () => {
+        credentialPreviewModal.classList.add('hidden');
+      });
+    }
+
+    if (btnClosePreviewModalBottom) {
+      btnClosePreviewModalBottom.addEventListener('click', () => {
+        credentialPreviewModal.classList.add('hidden');
+      });
+    }
+
+    if (credentialPreviewModal) {
+      credentialPreviewModal.addEventListener('click', (e) => {
+        if (e.target === credentialPreviewModal) credentialPreviewModal.classList.add('hidden');
+      });
+    }
+
+    // Render Cards in Section 05
+    const renderCredentials = () => {
+      const grid = document.getElementById('credentialCardsGrid');
+      if (!grid) return;
+
+      const list = getStoredCredentials();
+      grid.innerHTML = "";
+
+      list.forEach((item) => {
+        const card = document.createElement('div');
+        card.className = "glass-card rounded-2xl p-6 sm:p-7 flex flex-col justify-between hover:shadow-2xl hover:-translate-y-1.5 transition-all duration-300 border border-slate-200 dark:border-slate-800/80 group relative overflow-hidden";
+
+        card.innerHTML = `
+          <div>
+            <!-- Top Row: Verified Badge Icon & Date -->
+            <div class="flex items-center justify-between mb-5">
+              <div class="w-10 h-10 rounded-xl bg-cyan-500/10 border border-cyan-500/30 text-cyan-500 dark:text-cyan-400 flex items-center justify-center text-sm shadow-sm group-hover:scale-105 group-hover:bg-cyan-500 group-hover:text-white transition-all duration-300">
+                <i class="fas fa-certificate"></i>
+              </div>
+
+              <div class="flex items-center gap-2">
+                <span class="text-xs font-mono text-slate-600 dark:text-slate-300 bg-slate-100 dark:bg-slate-800/80 px-3 py-1 rounded-full border border-slate-200 dark:border-slate-700/60 font-medium">
+                  ${item.date}
+                </span>
+
+                <!-- Quick Action: Edit / Delete on Web Interface -->
+                <div class="flex items-center gap-1 opacity-40 group-hover:opacity-100 transition-opacity">
+                  <button onclick="editCredential(${item.id})" title="Edit Sertifikat Langsung" class="w-7 h-7 rounded-lg bg-slate-200/60 dark:bg-slate-800 hover:bg-indigo-500 hover:text-white text-slate-500 dark:text-slate-400 flex items-center justify-center text-[10px] transition">
+                    <i class="fas fa-pen"></i>
+                  </button>
+                  <button onclick="deleteCredential(${item.id})" title="Hapus Sertifikat" class="w-7 h-7 rounded-lg bg-slate-200/60 dark:bg-slate-800 hover:bg-rose-500 hover:text-white text-slate-500 dark:text-slate-400 flex items-center justify-center text-[10px] transition">
+                    <i class="fas fa-trash"></i>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Title -->
+            <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white font-heading mb-1.5 leading-snug group-hover:text-cyan-600 dark:group-hover:text-cyan-400 transition-colors">
+              ${item.title}
+            </h3>
+
+            <!-- Organization / Issuer -->
+            <p class="text-xs font-semibold text-cyan-600 dark:text-cyan-400 mb-3">
+              ${item.issuer}
+            </p>
+
+            <!-- Description -->
+            <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed mb-6">
+              ${item.description}
+            </p>
+          </div>
+
+          <!-- Bottom Action Buttons: Exact Style Reffi Fauzi -->
+          <div class="pt-4 border-t border-slate-100 dark:border-slate-800/80 flex items-center justify-between gap-3 text-xs">
+            <button onclick="previewCredential(${item.id})" class="font-bold text-cyan-600 dark:text-cyan-400 hover:text-cyan-500 flex items-center gap-1.5 transition">
+              <span>Lihat Sertifikat</span>
+              <i class="fas fa-arrow-right text-[10px]"></i>
+            </button>
+
+            <button onclick="previewPdfDoc(${item.id})" class="px-3 py-1.5 rounded-lg border border-rose-500/30 text-rose-600 dark:text-rose-400 bg-rose-50 dark:bg-rose-500/10 hover:bg-rose-100 dark:hover:bg-rose-500/20 font-semibold flex items-center gap-1.5 transition">
+              <i class="fas fa-file-pdf"></i>
+              <span>Dokumen PDF</span>
+            </button>
+          </div>
+        `;
+
+        grid.appendChild(card);
+      });
+    };
+
+    // Initialize credentials on page load
+    renderCredentials();
   </script>
 
 </body>
