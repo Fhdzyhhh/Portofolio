@@ -936,26 +936,29 @@
           <h3 class="text-xl font-bold text-slate-900 dark:text-white font-heading mb-1">Kirim Pesan Langsung</h3>
           <p class="text-xs text-slate-500 mb-6">Formulir kontak untuk tawaran kerja atau diskusi.</p>
 
-          <form id="contactForm" class="space-y-4">
+          <form id="contactForm" action="https://formsubmit.co/fahadabdulazis11@gmail.com" method="POST" class="space-y-4">
+            <input type="hidden" name="_captcha" value="false">
+            <input type="hidden" name="_template" value="table">
+
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
                 <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-slate-400 mb-2">Nama Lengkap / Perusahaan</label>
-                <input type="text" required placeholder="Nama Anda / Perusahaan" class="w-full px-4 py-3 rounded-xl bg-slate-50 dark:bg-slate-900/90 border border-slate-300 dark:border-slate-700 focus:outline-none focus:border-indigo-500 text-sm text-slate-800 dark:text-slate-200" />
+                <input type="text" name="name" id="contactName" required placeholder="Nama Anda / Perusahaan" class="w-full px-4 py-3 rounded-xl bg-slate-50 dark:bg-slate-900/90 border border-slate-300 dark:border-slate-700 focus:outline-none focus:border-indigo-500 text-sm text-slate-800 dark:text-slate-200" />
               </div>
               <div>
                 <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-slate-400 mb-2">Email Anda</label>
-                <input type="email" required placeholder="email@perusahaan.com" class="w-full px-4 py-3 rounded-xl bg-slate-50 dark:bg-slate-900/90 border border-slate-300 dark:border-slate-700 focus:outline-none focus:border-indigo-500 text-sm text-slate-800 dark:text-slate-200" />
+                <input type="email" name="email" id="contactEmail" required placeholder="email@perusahaan.com" class="w-full px-4 py-3 rounded-xl bg-slate-50 dark:bg-slate-900/90 border border-slate-300 dark:border-slate-700 focus:outline-none focus:border-indigo-500 text-sm text-slate-800 dark:text-slate-200" />
               </div>
             </div>
 
             <div>
               <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-slate-400 mb-2">Posisi / Subjek Pesan</label>
-              <input type="text" required placeholder="Misal: Peluang Kerja / Tawaran Wawancara" class="w-full px-4 py-3 rounded-xl bg-slate-50 dark:bg-slate-900/90 border border-slate-300 dark:border-slate-700 focus:outline-none focus:border-indigo-500 text-sm text-slate-800 dark:text-slate-200" />
+              <input type="text" name="_subject" id="contactSubject" required placeholder="Misal: Peluang Kerja / Tawaran Wawancara" class="w-full px-4 py-3 rounded-xl bg-slate-50 dark:bg-slate-900/90 border border-slate-300 dark:border-slate-700 focus:outline-none focus:border-indigo-500 text-sm text-slate-800 dark:text-slate-200" />
             </div>
 
             <div>
               <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-slate-400 mb-2">Pesan Anda</label>
-              <textarea required rows="4" placeholder="Tuliskan pesan, jadwal wawancara, atau detail informasi lainnya..." class="w-full px-4 py-3 rounded-xl bg-slate-50 dark:bg-slate-900/90 border border-slate-300 dark:border-slate-700 focus:outline-none focus:border-indigo-500 text-sm text-slate-800 dark:text-slate-200"></textarea>
+              <textarea name="message" id="contactMessage" required rows="4" placeholder="Tuliskan pesan, jadwal wawancara, atau detail informasi lainnya..." class="w-full px-4 py-3 rounded-xl bg-slate-50 dark:bg-slate-900/90 border border-slate-300 dark:border-slate-700 focus:outline-none focus:border-indigo-500 text-sm text-slate-800 dark:text-slate-200"></textarea>
             </div>
 
             <button type="submit" id="submitBtn" class="w-full py-4 rounded-xl bg-gradient-to-r from-indigo-600 via-purple-600 to-indigo-700 hover:from-indigo-500 hover:to-purple-500 text-white font-bold text-sm shadow-lg shadow-indigo-500/30 hover:shadow-indigo-500/50 transition-all flex items-center justify-center gap-2 active:scale-[0.99]">
@@ -1269,24 +1272,64 @@
       typeLoop();
     }
 
-    // --- 4. Interactive Contact Form with Toast Alert ---
+    // --- 4. Interactive Contact Form Connected to Email ---
     const contactForm = document.getElementById('contactForm');
     const submitBtn = document.getElementById('submitBtn');
     const toastNotification = document.getElementById('toastNotification');
 
     if (contactForm) {
-      contactForm.addEventListener('submit', (e) => {
+      contactForm.addEventListener('submit', async (e) => {
         e.preventDefault();
         const originalContent = submitBtn.innerHTML;
-        submitBtn.innerHTML = '<i class="fas fa-circle-notch fa-spin"></i><span>Mengirim Pesan...</span>';
+        submitBtn.innerHTML = '<i class="fas fa-circle-notch fa-spin"></i><span>Mengirim ke Email...</span>';
         submitBtn.disabled = true;
 
-        setTimeout(() => {
-          contactForm.reset();
-          submitBtn.innerHTML = originalContent;
-          submitBtn.disabled = false;
+        const name = document.getElementById('contactName').value.trim();
+        const email = document.getElementById('contactEmail').value.trim();
+        const subject = document.getElementById('contactSubject').value.trim();
+        const message = document.getElementById('contactMessage').value.trim();
 
+        try {
+          const response = await fetch('https://formsubmit.co/ajax/fahadabdulazis11@gmail.com', {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+              'Accept': 'application/json'
+            },
+            body: JSON.stringify({
+              name: name,
+              email: email,
+              _subject: `[Portofolio] ${subject} - dari ${name}`,
+              message: message,
+              _template: 'table',
+              _captcha: 'false'
+            })
+          });
+
+          const data = await response.json();
+
+          contactForm.reset();
           if (toastNotification) {
+            const toastHead = toastNotification.querySelector('h5');
+            const toastMsg = toastNotification.querySelector('p');
+            if (toastHead) toastHead.textContent = "Pesan Berhasil Terkirim!";
+            if (toastMsg) toastMsg.textContent = "Pesan Anda telah berhasil diteruskan langsung ke email fahadabdulazis11@gmail.com.";
+            toastNotification.classList.remove('translate-y-28', 'opacity-0');
+            toastNotification.classList.add('translate-y-0', 'opacity-100');
+            setTimeout(() => {
+              toastNotification.classList.add('translate-y-28', 'opacity-0');
+              toastNotification.classList.remove('translate-y-0', 'opacity-100');
+            }, 5000);
+          }
+        } catch (err) {
+          // Fallback direct mailto if fetch is blocked
+          const mailtoUri = `mailto:fahadabdulazis11@gmail.com?subject=${encodeURIComponent('[Portofolio] ' + subject)}&body=${encodeURIComponent('Nama: ' + name + '\nEmail: ' + email + '\n\nPesan:\n' + message)}`;
+          window.location.href = mailtoUri;
+          if (toastNotification) {
+            const toastHead = toastNotification.querySelector('h5');
+            const toastMsg = toastNotification.querySelector('p');
+            if (toastHead) toastHead.textContent = "Mengarahkan ke Email...";
+            if (toastMsg) toastMsg.textContent = "Pesan dialihkan ke aplikasi email untuk dikirim ke fahadabdulazis11@gmail.com.";
             toastNotification.classList.remove('translate-y-28', 'opacity-0');
             toastNotification.classList.add('translate-y-0', 'opacity-100');
             setTimeout(() => {
@@ -1294,7 +1337,10 @@
               toastNotification.classList.remove('translate-y-0', 'opacity-100');
             }, 4000);
           }
-        }, 1200);
+        } finally {
+          submitBtn.innerHTML = originalContent;
+          submitBtn.disabled = false;
+        }
       });
     }
     // --- 5. Interactive Credential & Certificate System (CRUD + File Upload & Viewer) ---
