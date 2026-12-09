@@ -1402,19 +1402,19 @@
       },
       {
         id: 7,
-        title: "Surat Keterangan Lulus (SKL) S1 Teknik Informatika",
+        title: "Ijazah S1 Teknik Informatika",
         issuer: "Fakultas Ilmu Komputer – Universitas Buana Perjuangan Karawang",
         date: "Tahun 2022 – 2026",
         category: "PENDIDIKAN RESMI SARJANA",
-        description: "Surat Keterangan Lulus resmi (Nomor: 693/D/SKL/2026) Program Sarjana (S1) Teknik Informatika Fakultas Ilmu Komputer Universitas Buana Perjuangan Karawang berdasarkan SK Yudisium Nomor: 028/SK/D/A/VIII/2026.",
-        pdfUrl: "assets/certificates/Surat_Keterangan_Lulus_S1_Fahad.jpg"
+        description: "Telah berhasil menyelesaikan pendidikan Program Sarjana (S1) Program Studi Teknik Informatika, Fakultas Ilmu Komputer, Universitas Buana Perjuangan Karawang, dan memperoleh gelar akademik Sarjana Komputer (S.Kom.) pada tanggal 28 Agustus 2026. Ijazah diterbitkan secara resmi oleh Universitas Buana Perjuangan Karawang dengan Nomor Ijazah Nasional: 041062552012026100104 dan Nomor Seri: 008665.",
+        pdfUrl: "assets/certificates/Ijazah_S1_Teknik_Informatika_Fahad.jpg"
       }
     ];
 
     const getStoredCredentials = () => {
-      const stored = localStorage.getItem('fahad_kemnaker_certs_v7');
+      const stored = localStorage.getItem('fahad_kemnaker_certs_v8');
       if (!stored) {
-        localStorage.setItem('fahad_kemnaker_certs_v7', JSON.stringify(DEFAULT_CREDENTIALS));
+        localStorage.setItem('fahad_kemnaker_certs_v8', JSON.stringify(DEFAULT_CREDENTIALS));
         return DEFAULT_CREDENTIALS;
       }
       try {
@@ -1492,7 +1492,7 @@
           ...item,
           pdfUrl: item.pdfUrl && item.pdfUrl.startsWith('data:') ? `idb:${item.id}` : (item.pdfUrl || "")
         }));
-        localStorage.setItem('fahad_kemnaker_certs_v7', JSON.stringify(safeData));
+        localStorage.setItem('fahad_kemnaker_certs_v8', JSON.stringify(safeData));
       } catch (err) {
         console.warn('LocalStorage save error:', err);
       }
@@ -1760,8 +1760,8 @@
         certDateInput.value = item.date || "";
         certDescInput.value = item.description || "";
         
-        // Check IndexedDB first for existing uploaded file
-        const dbFile = await getCertFile(item.id);
+        // Check IndexedDB only if the item points to IndexedDB
+        const dbFile = (item.pdfUrl && item.pdfUrl.startsWith('idb:')) ? await getCertFile(item.id) : null;
         currentUploadedDataUrl = dbFile || (item.pdfUrl && !item.pdfUrl.startsWith('idb:') ? item.pdfUrl : "");
 
         if (currentUploadedDataUrl) {
@@ -1885,6 +1885,7 @@
     if (btnResetCertificates) {
       btnResetCertificates.addEventListener('click', () => {
         if (confirm("Kembalikan seluruh daftar sertifikat ke data resmi SIAPkerja Kemnaker?")) {
+          localStorage.removeItem('fahad_kemnaker_certs_v8');
           localStorage.removeItem('fahad_kemnaker_certs_v7');
           localStorage.removeItem('fahad_kemnaker_certs_v6');
           localStorage.removeItem('fahad_kemnaker_certs_v5');
@@ -2145,8 +2146,8 @@
 
       credentialPreviewModal.classList.remove('hidden');
 
-      // Check IndexedDB first for uploaded photo/PDF file
-      let fileUrl = await getCertFile(item.id);
+      // Check IndexedDB if item points to IndexedDB
+      let fileUrl = (item.pdfUrl && item.pdfUrl.startsWith('idb:')) ? await getCertFile(item.id) : null;
       if (!fileUrl && item.pdfUrl && !item.pdfUrl.startsWith('idb:')) {
         fileUrl = item.pdfUrl;
       }
